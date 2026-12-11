@@ -1,0 +1,2353 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>COZYKOS.ID Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..24,400,0..1,0&icon_names=ac_unit,add,apartment,arrow_forward,bed,build,call,chat,check,check_circle,close,coffee,content_copy,desk,directions_bus,download,expand_more,groups,insights,local_laundry_service,location_on,menu,north_east,school,shield,shower,smartphone,storefront,table_chart,verified,wifi&display=block">
+<style>
+/* Single light theme by design (white with blue accents), regardless of the viewer's dark mode.
+   Layout: floating pill nav over a pale sky-blue ground; photo-first rounded cards (reference style); data captions set in mono as "proof stamps". */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-2:#F2F7FD; --ink:#0E2240; --ink-2:#4A5C77; --ink-3:#77879F;
+  --line:#E1E9F3; --primary:#12315C; --on-primary:#FFFFFF; --on-primary-2:#B8CBE6; --on-primary-accent:#8FC0F2; --on-primary-line:rgba(255,255,255,.16); --accent:#3B82D0; --accent-ink:#1E5EA5; --accent-soft:#E4EFFB;
+  --good:#16774F; --good-soft:#DDF2E8; --danger:#B3261E; --warn:#8F5C00; --warn-soft:#FBEFD6;
+  --on-image:#FFFFFF; --on-image-ink:#0E2240; --scrim:rgba(7,22,46,.82);
+  --shadow:0 8px 26px rgba(18,49,92,.07);
+  --band:#12315C; --band-ink:#FFFFFF; --band-ink-2:#B8CBE6; --band-accent:#8FC0F2; --band-line:rgba(255,255,255,.18);
+  --f-display:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body:"Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --r-xl:28px; --r-lg:20px; --r-md:14px;
+}
+
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;padding-inline:16px;padding-block:0 40px}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.6vw,4.6rem)}
+h2{font-size:clamp(1.85rem,3.6vw,3rem)}
+h3{font-size:clamp(1.25rem,2vw,1.5rem);letter-spacing:-.02em;line-height:1.2}
+h4{font-size:1.05rem;letter-spacing:-.01em;line-height:1.3;font-weight:600}
+p{margin:0}
+.wrap{max-width:1200px;margin-inline:auto}
+.accent{color:var(--accent)}
+.muted{color:var(--ink-2)}
+.eyebrow{font:500 .74rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink)}
+.eyebrow.on-img{color:var(--on-image);opacity:.9}
+.mono{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.02em;color:var(--ink-3)}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;width:1em;height:1em;overflow:hidden;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";flex:none;vertical-align:middle;visibility:hidden}
+.icons-ready .ms{visibility:visible}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Draft ribbon + nav */
+.draft{max-width:1200px;margin:10px auto 0;font:500 .72rem/1.4 var(--f-mono);color:var(--accent-ink);background:var(--accent-soft);border-radius:999px;padding:7px 16px;text-align:center}
+.nav-wrap{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;padding-block:10px}
+.nav{max-width:1200px;margin-inline:auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;display:flex;align-items:center;gap:12px;padding:7px 7px 7px 18px;box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.08rem;letter-spacing:-.02em;text-decoration:none;color:var(--ink);flex:none}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:var(--primary);display:grid;place-items:center}
+.logo-mark svg{width:18px;height:18px;stroke:var(--on-primary);fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.nav-links{display:flex;gap:2px;margin-inline:auto}
+.nav-links a{padding:8px 14px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:.9rem;font-weight:500;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-links a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+.menu-btn{display:none;margin-left:auto;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 .88rem var(--f-body);cursor:pointer}
+.mobile-menu{max-width:1200px;margin:8px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:8px;box-shadow:var(--shadow);display:grid;gap:2px}
+.mobile-menu a{padding:12px 16px;border-radius:14px;text-decoration:none;font-weight:500}
+.mobile-menu a[aria-current="page"]{background:var(--accent-soft);color:var(--accent-ink)}
+@media (max-width: 960px){.nav-links,.nav .nav-cta{display:none}.menu-btn{display:inline-flex}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font:600 .94rem/1.2 var(--f-body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}
+.btn-sm{padding:9px 16px;font-size:.86rem}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-light{background:var(--on-image);color:var(--on-image-ink)}
+.btn-soft{background:var(--accent-soft);color:var(--accent-ink)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.link-arrow{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--accent-ink);text-decoration:none;font-size:.95rem}
+.link-arrow:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Pages */
+.page{max-width:1200px;margin-inline:auto;padding-top:6px}
+.block{margin-top:clamp(64px,8vw,112px);scroll-margin-top:150px}
+.block-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:28px}
+.block-head > div{display:grid;gap:12px;max-width:640px}
+.block-head p{max-width:52ch;color:var(--ink-2)}
+.block-head > .chips{display:flex;max-width:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl)}
+.note{margin-top:14px;font:400 .76rem/1.5 var(--f-mono);color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;gap:4px;font:500 .64rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.tag-ex{color:var(--accent-ink);background:transparent;border:1px dashed var(--accent)}
+.tag-good{color:var(--good);background:var(--good-soft)}
+.tag-acc{color:var(--accent-ink);background:var(--accent-soft)}
+.tag-neutral{color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line)}
+
+/* Hero */
+.hero{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:clamp(520px,56vw,660px);display:flex;align-items:flex-end;background:var(--surface-2);isolation:isolate}
+.hero.hero-sm{min-height:clamp(420px,40vw,500px)}
+.hero > img.ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,rgba(7,22,46,.6) 0%,rgba(7,22,46,.22) 48%,rgba(7,22,46,0) 72%),linear-gradient(to top,var(--scrim) 0%,rgba(7,22,46,.55) 45%,rgba(7,22,46,.1) 78%,rgba(7,22,46,0) 100%)}
+.hero-body{padding:clamp(24px,4.4vw,56px);display:grid;gap:18px;max-width:760px;color:var(--on-image)}
+.hero-body h1{color:var(--on-image)}
+.hero-body .lead{font-size:clamp(1rem,1.5vw,1.15rem);max-width:52ch;opacity:.92}
+.hero-proof{position:absolute;top:clamp(16px,2.4vw,28px);right:clamp(16px,2.4vw,28px);background:var(--surface);color:var(--ink);border-radius:20px;padding:14px 18px;display:grid;gap:2px;box-shadow:var(--shadow);min-width:210px}
+.hero-proof strong{font:500 2.2rem/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.hero-proof span{font-size:.84rem;color:var(--ink-2)}
+@media (max-width:640px){.hero-proof{left:16px;right:auto;min-width:0;padding:10px 14px}.hero-proof strong{font-size:1.6rem}}
+.crumbs{display:flex;gap:8px;flex-wrap:wrap;font-size:.86rem;color:var(--on-image);opacity:.85}
+.crumbs a{text-decoration:none}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 18px;display:flex;flex-direction:column;gap:8px}
+.stat .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat .num{font:500 clamp(2.4rem,4vw,3.3rem)/1 var(--f-display);letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stat .lbl{font-weight:600;line-height:1.35}
+.stat .src{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font:400 .72rem/1.45 var(--f-mono);color:var(--ink-3)}
+
+/* Doors */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.door{overflow:hidden;display:flex;flex-direction:column}
+.door .img{padding:10px 10px 0}
+.door img{aspect-ratio:16/9;width:100%;object-fit:cover;border-radius:20px}
+.door-body{padding:24px 26px 28px;display:grid;gap:14px;flex:1;align-content:start}
+.checks{list-style:none;padding:0;margin:4px 0 6px;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2)}
+.checks .ms{color:var(--accent);font-size:20px;margin-top:2px}
+
+/* Ecosystem */
+.eco{background:var(--surface-2);border-color:transparent;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,40px);padding:clamp(18px,3vw,40px);align-items:center}
+.eco-map{position:relative;aspect-ratio:1;width:100%;max-width:520px;margin-inline:auto}
+.eco-ring{position:absolute;inset:13%;border:1.5px dashed var(--line);border-radius:50%}
+.eco-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco-lines line{stroke:var(--line);stroke-width:1.5}
+.eco-lines line.on{stroke:var(--accent);stroke-width:2}
+.eco-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30%;aspect-ratio:1;border-radius:50%;background:var(--primary);color:var(--on-primary);display:grid;place-content:center;text-align:center;gap:2px}
+.eco-center b{font:700 clamp(1rem,2vw,1.3rem)/1 var(--f-display);letter-spacing:-.02em}
+.eco-center span{font:400 .66rem var(--f-mono);opacity:.8}
+.eco-node{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);font:600 .82rem/1 var(--f-body);cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,color .2s,box-shadow .2s;box-shadow:var(--shadow)}
+.eco-node .ms{font-size:18px;color:var(--accent)}
+.eco-node[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.eco-detail{display:grid;gap:16px;align-content:start;min-width:0}
+.eco-detail .big{font:500 clamp(1.4rem,2.4vw,1.9rem)/1.15 var(--f-display);letter-spacing:-.025em;text-wrap:balance}
+.outcomes{display:grid;gap:10px}
+.outcome{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px}
+.eco .outcome{background:var(--surface)}
+.outcome .who{font:500 .68rem/1.6 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--accent-ink);padding-top:1px;min-width:92px}
+@media (max-width:820px){
+  .eco{grid-template-columns:1fr}
+  .eco-map{aspect-ratio:auto;max-width:none;display:flex;flex-wrap:wrap;gap:8px}
+  .eco-ring,.eco-lines,.eco-center{display:none}
+  .eco-node{position:static;transform:none;box-shadow:none}
+}
+
+/* After track */
+.after{padding:clamp(18px,3vw,36px)}
+.track{overflow-x:auto;margin-top:24px;padding-bottom:6px}
+.track-grid{display:grid;grid-template-columns:150px repeat(7,minmax(108px,1fr));gap:8px;min-width:930px;align-items:stretch}
+.track-head{font:500 .68rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);padding:6px 4px;border-bottom:1px solid var(--line)}
+.track-head.after-h{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.track-row-label{font-weight:600;font-size:.9rem;display:flex;align-items:center}
+.tstep{padding:14px 12px;border-radius:14px;background:var(--surface-2);font-size:.86rem;font-weight:600;line-height:1.3;display:flex;align-items:center}
+.tstep.cz{background:var(--accent-soft);color:var(--accent-ink)}
+.tstep.cz.post{background:var(--primary);color:var(--on-primary)}
+.tstep.stop{background:transparent;border:1.5px dashed var(--line);color:var(--ink-3);font-weight:500}
+.tstep.void{background:transparent}
+
+/* Projects (reference style) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:500 .86rem/1 var(--f-body);cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:var(--surface-2)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.plist{display:grid;gap:12px;margin-top:18px}
+.pcard-lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(16px,3vw,32px);padding:clamp(14px,2vw,20px);align-items:stretch}
+.pcard-lg .txt{padding:clamp(4px,1vw,12px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.pcard-lg .imgbox{position:relative}
+.pcard-lg img{width:100%;height:100%;min-height:240px;object-fit:cover;border-radius:20px}
+.ptitle{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.ptitle h3{font-size:clamp(1.25rem,2vw,1.55rem)}
+.ptitle .area{color:var(--ink-3);font-size:.86rem;margin-top:4px}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.prow span:first-child{color:var(--ink-2)}
+.prow span:last-child{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.pprice{font:500 1.45rem/1.1 var(--f-display);letter-spacing:-.02em}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.pcard-sm{padding:10px;display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.pcard-sm .imgbox{position:relative}
+.pcard-sm img{aspect-ratio:16/10;width:100%;object-fit:cover;border-radius:18px}
+.pcard-sm .body{padding:4px 10px 10px;display:grid;gap:8px}
+.badge-img{position:absolute;top:12px;right:12px;background:var(--surface);color:var(--ink);font:600 .74rem/1 var(--f-body);padding:8px 12px;border-radius:999px;box-shadow:var(--shadow)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
+.proof-line{display:flex;align-items:center;gap:8px;font:500 .74rem/1.4 var(--f-mono);color:var(--good)}
+.proof-line .dot{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+@media (max-width:760px){.pcard-lg{grid-template-columns:1fr}.pcard-lg .imgbox{order:-1}.pcard-lg img{min-height:0;aspect-ratio:16/10}}
+.center-link{display:flex;justify-content:center;margin-top:22px}
+
+/* Standard */
+.std{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.std-card{padding:22px;display:flex;flex-direction:column;gap:10px;border-radius:var(--r-lg)}
+.std-card .n{font:500 .78rem var(--f-mono);color:var(--accent-ink)}
+.std-card p{color:var(--ink-2);font-size:.93rem}
+.std-card ul{margin:4px 0 0;padding-left:18px;color:var(--ink-2);font-size:.88rem;display:grid;gap:4px}
+
+/* Stories */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.story{padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:18px}
+.story blockquote{margin:0;font:500 clamp(1.15rem,1.8vw,1.4rem)/1.35 var(--f-display);letter-spacing:-.02em;text-wrap:pretty}
+.story .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;flex:none}
+.story .who b{display:block;font-size:.95rem}
+.story .who span{font-size:.84rem;color:var(--ink-3)}
+.timeline-mini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:500 .74rem var(--f-mono);color:var(--ink-2)}
+.timeline-mini .ms{font-size:16px;color:var(--accent)}
+
+/* Articles */
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.acard{padding:22px;display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.acard:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.acard p{color:var(--ink-2);font-size:.93rem}
+.acard .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:10px}
+.reader{padding:clamp(22px,4vw,56px);display:grid;gap:18px}
+.reader .body{display:grid;gap:16px;max-width:68ch;font-size:1.04rem}
+.reader .body h4{margin-top:8px}
+.reader .body p{color:var(--ink-2)}
+
+/* CTA band */
+.band{position:relative;border-radius:var(--r-xl);overflow:hidden;min-height:440px;display:flex;align-items:flex-end;isolation:isolate}
+.band > img.ill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--scrim),rgba(7,22,46,.2) 70%)}
+.band .hero-body h2{color:var(--on-image);font-size:clamp(2.2rem,4.6vw,3.8rem)}
+
+/* Sub nav */
+.subnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 78px);z-index:40;margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:var(--shadow)}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:none;border:0;background:transparent;color:var(--ink-2);border-radius:999px;padding:9px 14px;font:500 .86rem var(--f-body);cursor:pointer}
+.subnav button:hover{background:var(--surface-2);color:var(--ink)}
+
+/* Chart */
+.chart-card{padding:clamp(16px,2.6vw,28px);display:grid;gap:18px}
+.chart-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.chart-box{position:relative;width:100%}
+.chart-box svg{display:block;width:100%;height:auto;overflow:visible}
+.ch-grid{stroke:var(--line);stroke-width:1}
+.ch-axis{fill:var(--ink-3);font:400 11px var(--f-mono)}
+.ch-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.ch-area{fill:var(--accent);fill-opacity:.1}
+.ch-dot{fill:var(--accent);stroke:var(--surface);stroke-width:2.5}
+.ch-end{fill:var(--ink);font:600 12px var(--f-body)}
+.ch-cross{stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:10px;font-size:.8rem;line-height:1.35;white-space:nowrap;transform:translate(-50%,-115%)}
+.tip b{font-size:.95rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+.kpi{background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px;display:grid;gap:2px}
+.kpi b{font:500 1.6rem/1.1 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.82rem;color:var(--ink-2)}
+.tbl-wrap{overflow-x:auto}
+table.data{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem;font-variant-numeric:tabular-nums}
+table.data th,table.data td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.data th{font:500 .7rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+
+/* Filters */
+.filters{padding:clamp(16px,2.4vw,24px);display:grid;gap:16px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:end}
+.field{display:grid;gap:6px;min-width:0}
+.field label,.field .lab{font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{width:100%;height:46px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);color:var(--ink);padding:0 14px;font:500 .93rem var(--f-body);appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink-3) 50%),linear-gradient(135deg,var(--ink-3) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field textarea{height:96px;padding:12px 14px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.range-box{height:46px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--surface-2);display:flex;align-items:center;gap:10px;padding:0 14px}
+.range-box input{flex:1;accent-color:var(--accent);min-width:0}
+.range-box output{font:600 .86rem var(--f-body);white-space:nowrap;font-variant-numeric:tabular-nums}
+.toggle{display:flex;align-items:center;gap:10px;height:46px;cursor:pointer;font-weight:500;font-size:.92rem}
+.toggle input{width:20px;height:20px;accent-color:var(--accent)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.reset{border:0;background:none;color:var(--ink-2);font:500 .86rem var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.err{color:var(--danger);font-size:.8rem;min-height:1em}
+
+/* Rooms */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:16px}
+.rcard{overflow:hidden;display:flex;flex-direction:column;border-radius:var(--r-lg)}
+.rcard .imgbox{position:relative;padding:8px 8px 0}
+.rcard img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:14px}
+.rcard .body{padding:16px 18px 18px;display:grid;gap:10px;flex:1;align-content:start}
+.rprice{font:500 1.5rem/1 var(--f-display);letter-spacing:-.03em}
+.rprice small{font:500 .82rem var(--f-body);color:var(--ink-3);letter-spacing:0}
+.fac{display:flex;flex-wrap:wrap;gap:6px 12px;color:var(--ink-2);font-size:.82rem}
+.fac span{display:inline-flex;align-items:center;gap:4px}
+.fac .ms{font-size:16px;color:var(--ink-3)}
+.avail{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.84rem;padding:6px 10px;border-radius:999px;justify-self:start}
+.avail.ok{background:var(--good-soft);color:var(--good)}
+.avail.full{background:var(--warn-soft);color:var(--warn)}
+.rcard .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.empty{padding:32px;text-align:center;display:grid;gap:8px;justify-items:center;color:var(--ink-2)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:10px}
+.stepc{padding:20px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:10px}
+.stepc .n{font:500 .78rem var(--f-mono);color:var(--ink-3)}
+.stepc p{font-size:.9rem;color:var(--ink-2)}
+.stepc.hi{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.stepc.hi p,.stepc.hi .n{color:var(--on-primary);opacity:.85}
+.step-caption{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 .76rem var(--f-mono);color:var(--accent-ink)}
+
+/* Checklist */
+.cek{padding:clamp(8px,1.6vw,16px)}
+.cek-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;padding:20px clamp(10px,1.6vw,18px);border-bottom:1px solid var(--line);align-items:start}
+.cek-item:last-of-type{border-bottom:0}
+.cek-n{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font:600 .85rem var(--f-mono)}
+.cek-item .q{display:grid;gap:6px}
+.cek-item .q p{color:var(--ink-2);font-size:.93rem}
+.cek-item .cz{font-size:.88rem;background:var(--surface-2);border-radius:12px;padding:10px 12px;color:var(--ink)}
+.cek-item .cz b{color:var(--accent-ink)}
+.cek-toggle{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-2);cursor:pointer;max-width:150px}
+.cek-toggle input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+.cek-score{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:8px clamp(10px,1.6vw,18px) 10px;padding:18px 20px;border-radius:var(--r-lg);background:var(--accent-soft);color:var(--accent-ink)}
+.cek-score b{font:500 1.6rem var(--f-display);letter-spacing:-.03em}
+@media (max-width:640px){.cek-item{grid-template-columns:auto minmax(0,1fr)}.cek-toggle{grid-column:2;max-width:none}}
+
+/* FAQ */
+.faq{display:grid;gap:8px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:0 20px}
+.faq summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ms{transition:transform .2s;color:var(--ink-3)}
+.faq details[open] summary .ms{transform:rotate(180deg)}
+.faq details p{padding:0 0 18px;color:var(--ink-2);max-width:72ch}
+
+/* Forms */
+.form-card{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);padding:clamp(20px,3.4vw,44px)}
+.form-card form{display:grid;gap:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.form-done{display:grid;gap:12px;background:var(--good-soft);color:var(--ink);border-radius:var(--r-lg);padding:20px}
+.form-done pre{white-space:pre-wrap;margin:0;font:400 .82rem/1.5 var(--f-mono);background:var(--surface);border-radius:12px;padding:12px;color:var(--ink-2)}
+@media (max-width:820px){.form-card{grid-template-columns:1fr}}
+
+/* Tabs (lokasi) */
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px 18px;font:600 .9rem var(--f-body);color:var(--ink-2);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--primary);color:var(--on-primary)}
+.loc-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-top:28px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.gallery img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:18px}
+
+/* Layers (ekosistem) */
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.layer{padding:24px;display:grid;gap:10px;border-radius:var(--r-lg)}
+.layer.hi{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.layer.hi .eyebrow{color:var(--on-primary);opacity:.8}
+.ecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.ecard{padding:22px;display:grid;gap:12px;border-radius:var(--r-lg);align-content:start}
+.ecard .head{display:flex;align-items:center;gap:12px}
+.ecard .ico{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.ecard .ico .ms{font-size:22px}
+.ecard .not{font:500 1.12rem/1.3 var(--f-display);letter-spacing:-.015em}
+.ecard p{color:var(--ink-2);font-size:.93rem}
+.ecard img{aspect-ratio:16/8;width:100%;object-fit:cover;border-radius:14px}
+img.ill{background:var(--surface-2)}
+
+/* Timeline (tentang) */
+.tl{display:grid;gap:0;padding:clamp(8px,2vw,16px) clamp(16px,3vw,32px)}
+.tl-item{display:grid;grid-template-columns:90px 20px minmax(0,1fr);gap:16px;padding:16px 0}
+.tl-year{font:500 .9rem var(--f-mono);color:var(--ink-3);padding-top:2px}
+.tl-dot{position:relative;display:flex;justify-content:center}
+.tl-dot::before{content:"";width:2px;background:var(--line);position:absolute;top:0;bottom:-32px}
+.tl-item:last-child .tl-dot::before{bottom:0}
+.tl-dot i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--accent);margin-top:6px;box-shadow:0 0 0 4px var(--accent-soft)}
+.tl-item p{color:var(--ink-2);font-size:.93rem;margin-top:4px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.team .card{padding:20px;display:grid;gap:8px;border-radius:var(--r-lg)}
+.team .card p{color:var(--ink-2);font-size:.9rem}
+
+/* Contact */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.ccard{padding:24px;display:grid;gap:12px;border-radius:var(--r-lg);align-content:start}
+.ig-list{display:flex;flex-wrap:wrap;gap:8px}
+.ig-list a{font:500 .8rem var(--f-mono);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;background:var(--surface)}
+.ig-list a:hover{background:var(--surface-2)}
+
+/* Footer */
+footer{max-width:1200px;margin:clamp(72px,9vw,120px) auto 0;padding:clamp(24px,4vw,48px)}
+footer.card{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+footer .logo{color:var(--on-primary)}
+footer .logo-mark{background:var(--accent)}
+footer .muted{color:var(--on-primary-2)}
+footer .foot-tag .accent{color:var(--on-primary-accent)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+.foot-grid h4{font-size:.78rem;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--on-primary-2);font-weight:500;margin-bottom:12px}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot-grid a{text-decoration:none;color:var(--on-primary-2);font-size:.92rem}
+.foot-grid a:hover{color:var(--on-primary)}
+.foot-tag{font:500 clamp(1.5rem,3vw,2.2rem)/1.1 var(--f-display);letter-spacing:-.03em;margin:16px 0 10px}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--on-primary-line);font-size:.84rem;color:var(--on-primary-2)}
+@media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid > div:first-child{grid-column:1/-1}}
+
+/* PrimaLand */
+.pl-band{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-xl);padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.pl-intro{display:grid;gap:14px;justify-items:start;min-width:0}
+.pl-logo{height:40px;width:auto}
+.pl-band h2{color:var(--ink);font-size:clamp(1.6rem,2.8vw,2.3rem)}
+.pl-band p{color:var(--ink-2);max-width:50ch}
+.pl-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pl-facts div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px 16px;display:grid;gap:8px;align-content:start}
+.pl-facts b{font:500 clamp(2.1rem,3.6vw,2.9rem)/1 var(--f-display);letter-spacing:-.04em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pl-facts span{font-size:.86rem;color:var(--ink-2);line-height:1.4}
+@media (max-width:860px){.pl-band{grid-template-columns:1fr}}
+@media (max-width:480px){.pl-facts{grid-template-columns:1fr}.pl-facts div{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:12px;padding:14px 16px}}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.prose{display:grid;gap:14px;max-width:62ch}
+.prose p{color:var(--ink-2)}
+.fact-stack{display:grid;gap:10px}
+.plist16{columns:2;column-gap:28px;margin:0;padding:0 0 18px 22px;color:var(--ink-2);font-size:.92rem}
+.plist16 li{break-inside:avoid;padding:3px 0}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+@media (max-width:460px){.plist16{columns:1}}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.vm .card{padding:clamp(22px,3vw,36px);display:grid;gap:14px;border-radius:var(--r-lg);align-content:start}
+.vm blockquote{margin:0;font:500 clamp(1.12rem,1.7vw,1.36rem)/1.45 var(--f-display);letter-spacing:-.015em;text-wrap:pretty}
+.vm .hi{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.vm .hi .eyebrow{color:var(--on-primary-2)}
+.cap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cap .card{padding:16px;border-radius:var(--r-lg);display:flex;flex-direction:column;gap:8px}
+.cap .n{font:500 .74rem var(--f-mono);color:var(--ink-3)}
+.cap h4{font-size:.95rem}
+.cap p{font-size:.84rem;color:var(--ink-2);line-height:1.45;overflow-wrap:anywhere}
+.cap .hi{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.cap .hi p,.cap .hi .n{color:var(--on-primary-2)}
+@media (max-width:1100px){.cap{grid-template-columns:1fr}.cap .card{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:2px}.cap .card .n{grid-row:span 2;padding-top:3px}}
+.leaders{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:12px}
+.leader{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);overflow:hidden;border-radius:var(--r-lg)}
+.ph{position:relative;min-height:280px;background:var(--surface-2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.leader .txt{padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:18px;justify-content:space-between;min-width:0}
+.leader blockquote{margin:0;font:500 clamp(1.04rem,1.5vw,1.2rem)/1.5 var(--f-display);letter-spacing:-.01em;text-wrap:pretty}
+.leader .who b{display:block}
+.leader .who span{font-size:.86rem;color:var(--ink-3)}
+@media (max-width:520px){.leader{grid-template-columns:1fr}.leader .ph{min-height:300px}}
+.board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);overflow:hidden;border-radius:var(--r-lg);margin-top:12px}
+.board .ph{min-height:340px}
+.board .ph img{object-position:50% 40%}
+.board .txt{padding:clamp(18px,2.6vw,32px);display:grid;gap:14px;align-content:center;min-width:0}
+.board dl{display:grid;gap:8px;margin:0}
+.board dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:.92rem}
+.board dt{font-weight:600}
+.board dd{margin:0;color:var(--ink-2);text-align:right}
+@media (max-width:820px){.board{grid-template-columns:1fr}.board .ph{min-height:240px}}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.dl-card{background:var(--band);color:var(--band-ink);border-radius:var(--r-lg);padding:clamp(22px,3vw,32px);display:grid;gap:12px;align-content:start;justify-items:start}
+.dl-card h3{color:var(--band-ink)}
+.dl-card p{color:var(--band-ink-2);max-width:46ch}
+.dl-card .mono{color:var(--band-ink-2)}
+.hirai{padding:clamp(22px,3vw,32px);display:grid;gap:12px;align-content:start;justify-items:start;border-radius:var(--r-lg)}
+.copy-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface-2);border-radius:var(--r-md);padding:12px 14px}
+.copy-row b{font-size:1.05rem;letter-spacing:.01em;user-select:all;font-variant-numeric:tabular-nums}
+
+/* Profil perusahaan */
+.btn-ghost-light{background:transparent;color:var(--band-ink);border-color:var(--band-line)}
+.btn-ghost-light:hover{background:rgba(255,255,255,.08)}
+.pf-cover{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3.4vw,48px);align-items:stretch;min-height:clamp(540px,48vw,680px)}
+.pf-cover-txt{padding:clamp(12px,2.4vw,32px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px;min-width:0}
+.pf-kicker{font:500 .74rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink)}
+.pf-cover h1{color:var(--ink);font-size:clamp(2.5rem,5.2vw,4.4rem)}
+.pf-lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.12rem);max-width:48ch}
+.pf-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);padding-top:20px;border-top:1px solid var(--line);align-self:stretch}
+.pf-facts b{display:block;font:500 clamp(1.8rem,2.6vw,2.3rem)/1 var(--f-display);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pf-facts span{font-size:.84rem;color:var(--ink-3)}
+.pf-skip{font-size:.9rem;color:var(--ink-3)}
+.pf-skip a{color:var(--accent-ink);font-weight:600;text-underline-offset:3px}
+.pf-cover-img{position:relative;min-height:320px;background:var(--surface-2);border-radius:var(--r-xl);overflow:hidden}
+.pf-cover-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:860px){.pf-cover{grid-template-columns:1fr;min-height:0}.pf-cover-img{order:-1;min-height:0;aspect-ratio:4/3;max-width:100%}}
+.pf-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4.4vw,64px);align-items:center}
+.pf-split.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.pf-split.rev .pf-media{order:2}
+.pf-media{position:relative;border-radius:var(--r-xl);overflow:hidden;background:var(--surface-2);max-width:100%}
+.pf-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-media.tall{aspect-ratio:4/5}
+.pf-media.wide{aspect-ratio:3/2}
+.pf-media.square{aspect-ratio:1}
+.pf-text{display:grid;gap:16px;min-width:0;align-content:center}
+.pf-text p{color:var(--ink-2);max-width:62ch}
+.pf-pull{font:500 clamp(1.18rem,1.9vw,1.5rem)/1.45 var(--f-display);letter-spacing:-.02em;color:var(--ink);text-wrap:pretty;margin:0}
+.pf-pull::before{content:"\201C";color:var(--accent);margin-right:2px}
+.pf-pull::after{content:"\201D";color:var(--accent);margin-left:2px}
+@media (max-width:860px){.pf-split,.pf-split.rev{grid-template-columns:1fr}.pf-split.rev .pf-media{order:0}.pf-media.tall{aspect-ratio:4/3}}
+.pf-more summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--accent-ink);font-size:.95rem;padding:4px 0}
+.pf-more summary::-webkit-details-marker{display:none}
+.pf-more summary .ms{transition:transform .2s}
+.pf-more[open] summary .ms{transform:rotate(180deg)}
+.pf-more .body{display:grid;gap:14px;margin-top:12px}
+.pf-more .body p{color:var(--ink-2);max-width:68ch}
+.pf-leaders{display:grid;gap:12px}
+.pf-leader{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);overflow:hidden;border-radius:var(--r-xl)}
+.pf-leader.rev{grid-template-columns:minmax(0,1.38fr) minmax(0,.62fr)}
+.pf-leader.rev .ph{order:2}
+.pf-leader .ph{min-height:440px}
+.pf-leader .txt{padding:clamp(22px,3.6vw,48px);display:grid;gap:16px;align-content:center;min-width:0}
+.pf-leader .txt p{color:var(--ink-2);max-width:66ch}
+.pf-leader .who b{display:block;font-size:1.02rem}
+.pf-leader .who span{font-size:.86rem;color:var(--ink-3)}
+@media (max-width:760px){.pf-leader,.pf-leader.rev{grid-template-columns:1fr}.pf-leader.rev .ph{order:0}.pf-leader .ph{min-height:360px}}
+.pf-mosaic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:250px 250px;gap:10px}
+.pf-mosaic figure{margin:0;position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--surface-2)}
+.pf-mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pf-mosaic .m1{grid-row:span 2}
+.pf-mosaic .m2{grid-column:span 2}
+@media (max-width:760px){.pf-mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px 170px 170px}.pf-mosaic .m1{grid-row:auto;grid-column:span 2}}
+.pf-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:24px}
+.pf-cols p{color:var(--ink-2)}
+@media (max-width:760px){.pf-cols{grid-template-columns:1fr}}
+.pf-italic{font:400 clamp(1.05rem,1.5vw,1.2rem)/1.5 var(--f-display);color:var(--ink-2);font-style:italic;max-width:52ch}
+.vm.pf-vm{grid-template-columns:minmax(0,.72fr) minmax(0,1fr) minmax(0,1fr)}
+.pf-vm .pf-media{min-height:320px}
+@media (max-width:960px){.vm.pf-vm{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-vm .pf-media{grid-column:span 2;aspect-ratio:16/9;min-height:0}}
+@media (max-width:600px){.vm.pf-vm{grid-template-columns:1fr}.pf-vm .pf-media{grid-column:auto}}
+.pf-sub{display:grid;gap:clamp(40px,6vw,72px);margin-top:clamp(36px,5vw,56px)}
+.pf-list{columns:2;column-gap:28px;margin:4px 0 0;padding-left:22px;color:var(--ink);font-size:.95rem}
+.pf-list li{break-inside:avoid;padding:4px 0}
+@media (max-width:460px){.pf-list{columns:1}}
+.band > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band .hero-body p.lead{max-width:56ch}
+
+[data-page="profil"] .hi{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+[data-page="profil"] .hi .eyebrow{color:var(--accent-ink);opacity:1}
+[data-page="profil"] .hi p,[data-page="profil"] .hi .n,[data-page="profil"] .hi .muted{color:var(--ink-2);opacity:1}
+.logo-on-dark{display:none}
+
+/* WA + toast */
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:grid;justify-items:end;gap:10px}
+.wa-fab{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;background:var(--primary);color:var(--on-primary);font:600 .92rem var(--f-body);cursor:pointer;box-shadow:0 12px 30px rgba(14,34,64,.25)}
+@media (max-width:640px){.wa-fab{padding:11px 16px;font-size:.86rem}}
+.wa-panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:var(--shadow);display:grid;gap:4px;width:min(300px,calc(100vw - 32px))}
+.wa-panel p{padding:10px 12px 4px;font-size:.82rem;color:var(--ink-3)}
+.wa-panel button{display:grid;gap:2px;text-align:left;border:0;background:transparent;border-radius:16px;padding:12px;cursor:pointer;color:var(--ink);font:inherit}
+.wa-panel button:hover{background:var(--surface-2)}
+.wa-panel button b{font-size:.94rem}
+.wa-panel button span{font-size:.8rem;color:var(--ink-2)}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:.88rem;max-width:min(520px,calc(100vw - 32px));box-shadow:var(--shadow)}
+</style>
+<style id="motion-css">
+/* ===== Lapisan efek gerak (draf) ===== */
+:root{--ease-out:cubic-bezier(.2,.8,.2,1)}
+/* Kaca: menu, subnav, panel, dan elemen di atas foto */
+.nav{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-color:rgba(220,228,238,.75);transition:box-shadow .35s var(--ease-out),background .35s}
+.nav-wrap.scrolled .nav{background:rgba(255,255,255,.78);box-shadow:0 12px 32px rgba(14,34,64,.10)}
+.subnav{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6)}
+.mobile-menu,.wa-panel{background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+.hero-proof{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.6)}
+.badge-img{background:rgba(255,255,255,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.hero .btn-ghost,.band .btn-ghost{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* Wadah gambar yang ikut bergerak */
+.ph{overflow:hidden}
+/* Transisi halaman */
+.page.pg-in{animation:pgIn .5s var(--ease-out) both}
+@keyframes pgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Muncul saat discroll (hanya setelah pengunjung mulai scroll) */
+.rv{opacity:0;transform:translateY(24px)}
+.rv.rv-in{opacity:1;transform:none;transition:opacity .7s var(--ease-out) var(--rd,0s),transform .8s var(--ease-out) var(--rd,0s)}
+/* Hasil filter */
+.li-in{animation:liIn .5s var(--ease-out) both;animation-delay:var(--ld,0s)}
+@keyframes liIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+/* Panel yang muncul */
+.fx-fade{animation:fxFade .4s var(--ease-out) both}
+@keyframes fxFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fxFadeOnly{from{opacity:0}to{opacity:1}}
+.fx-pop{animation:fxPop .32s var(--ease-out) both;transform-origin:bottom right}
+@keyframes fxPop{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.fx-drop{animation:fxDrop .34s var(--ease-out) both;transform-origin:top center}
+@keyframes fxDrop{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.fx-drop a{animation:fxFade .4s var(--ease-out) both}
+.fx-drop a:nth-child(2){animation-delay:.03s}.fx-drop a:nth-child(3){animation-delay:.06s}.fx-drop a:nth-child(4){animation-delay:.09s}.fx-drop a:nth-child(5){animation-delay:.12s}.fx-drop a:nth-child(6){animation-delay:.15s}.fx-drop a:nth-child(7){animation-delay:.18s}
+.toast.fx-up{animation:toastUp .35s var(--ease-out) both}
+@keyframes toastUp{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
+/* Tombol: tekan, ripple, magnet (magnet hanya di laptop) */
+.btn,.chip,.tabs button,.subnav button,.menu-btn,.wa-fab{position:relative;overflow:hidden;isolation:isolate}
+.btn{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .25s var(--ease-out),background .2s,box-shadow .25s}
+.btn:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 1px))}
+.btn:active{transform:translate(var(--tx,0px),var(--ty,0px)) scale(.97)}
+.btn-primary:hover{box-shadow:0 10px 24px rgba(18,49,92,.22)}
+.wa-fab{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .25s var(--ease-out),box-shadow .25s}
+.wa-fab:active{transform:scale(.96)}
+.chip{transition:background .25s,color .25s,border-color .25s,transform .2s}
+.chip:active{transform:scale(.96)}
+.chip.chip-pop{animation:chipPop .35s var(--ease-out)}
+@keyframes chipPop{40%{transform:scale(1.06)}}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:ripple .6s ease-out forwards;z-index:-1}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+/* Kartu: terangkat saat disorot, cahaya mengikuti kursor (laptop) */
+@media (hover:hover){
+  .pcard-sm,.acard{transition:transform .4s var(--ease-out),box-shadow .4s var(--ease-out),border-color .3s}
+  .pcard-sm:hover,.acard:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,49,92,.10);border-color:#cfdced}
+}
+@media (hover:hover) and (pointer:fine){
+  .card{position:relative}
+  .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(59,130,208,.10),transparent 45%)}
+  .card:hover::after{opacity:1}
+}
+/* Tab dengan penanda yang bergeser */
+.tabs{position:relative;isolation:isolate}
+.tabs.has-ind::before{content:"";position:absolute;top:5px;bottom:5px;left:0;width:var(--iw,0px);transform:translateX(var(--ix,0px));background:var(--primary);border-radius:999px;transition:transform .45s var(--ease-out),width .45s var(--ease-out);z-index:-1}
+.tabs.no-anim::before{transition:none}
+.tabs.has-ind button[aria-selected="true"]{background:transparent}
+.tabs button{transition:color .3s}
+/* Peta ekosistem */
+.eco-lines line.on{stroke-dasharray:1;stroke-dashoffset:1;animation:dash .6s var(--ease-out) forwards}
+@keyframes dash{to{stroke-dashoffset:0}}
+.eco-center{animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.035)}}
+@media (min-width:821px){
+  .eco-node[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid var(--accent);animation:ring 1.4s ease-out both;pointer-events:none}
+}
+@media (min-width:821px) and (hover:hover){.eco-node:hover{transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes ring{from{opacity:.8;transform:scale(.92)}to{opacity:0;transform:scale(1.25)}}
+.eco-node{transition:background .25s,border-color .25s,color .25s,box-shadow .25s,transform .3s var(--ease-out)}
+/* Grafik okupansi menggambar diri */
+.ch-line.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dash 1.1s var(--ease-out) .1s forwards}
+.ch-area.draw{animation:fxFadeOnly .9s ease .5s both}
+.ch-dot.draw{transform-box:fill-box;transform-origin:center;animation:dotPop .45s var(--ease-out) 1s both}
+@keyframes dotPop{from{transform:scale(0)}to{transform:scale(1)}}
+.ch-end.draw{animation:fxFadeOnly .4s ease 1.1s both}
+/* Checklist */
+.cek-item{transition:background .35s var(--ease-out);border-radius:14px}
+.cek-item.is-checked{background:var(--accent-soft)}
+.cek-score b{display:inline-block}
+.cek-score b.pop{animation:scorePop .4s var(--ease-out)}
+@keyframes scorePop{40%{transform:scale(1.15)}}
+/* Isi accordion */
+.faq details[open] > p,.faq details[open] > ol,.pf-more[open] .body{animation:fxFade .35s var(--ease-out)}
+@media (prefers-reduced-motion: reduce){.rv{opacity:1;transform:none}}
+</style>
+
+
+<div class="draft">Draf efek gerak · Website utama tidak berubah · Angka, harga, dan testimoni masih contoh</div>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Menu utama">
+    <a class="logo" href="#beranda" aria-label="CozyKos, ke beranda">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>
+      CozyKos
+    </a>
+    <div class="nav-links">
+      <a href="#profil" data-nav="profil">Profil</a>
+      <a href="#beranda" data-nav="beranda">Beranda</a>
+      <a href="#investasi" data-nav="investasi">Investasi</a>
+      <a href="#cari-kos" data-nav="cari-kos">Cari Kos</a>
+      <a href="#ekosistem" data-nav="ekosistem">Ekosistem</a>
+      <a href="#wawasan" data-nav="wawasan">Wawasan</a>
+    </div>
+    <a class="btn btn-sm btn-soft nav-cta" href="#kontak">Hubungi kami</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu"><span class="ms" aria-hidden="true">menu</span>Menu</button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#profil" data-nav="profil">Profil</a>
+    <a href="#beranda" data-nav="beranda">Beranda</a>
+    <a href="#investasi" data-nav="investasi">Investasi</a>
+    <a href="#cari-kos" data-nav="cari-kos">Cari Kos</a>
+    <a href="#ekosistem" data-nav="ekosistem">Ekosistem</a>
+    <a href="#wawasan" data-nav="wawasan">Wawasan</a>
+    <a href="#kontak" data-nav="kontak">Hubungi kami</a>
+  </div>
+</header>
+
+<main>
+<!-- ================= PROFIL (company profile, halaman depan) ================= -->
+<section class="page" data-page="profil">
+  <div class="pf-cover">
+    <div class="pf-cover-txt">
+      <p class="pf-kicker">Company profile PrimaLand · Pengembang CozyKos</p>
+      <h1>Satu perjalanan, <span class="accent">ditulis bersama.</span></h1>
+      <p class="pf-lead">Setiap perjalanan yang bermakna berawal dari visi yang sama. Lewat kepercayaan, kolaborasi, dan komitmen untuk melangkah bersama, setiap langkah PrimaLand menjadi bagian dari sesuatu yang lebih besar, membuka peluang hari ini dan membangun masa depan yang bisa dibanggakan bersama.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#beranda">Masuk ke CozyKos <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        <button class="btn btn-ghost" type="button" data-scroll="pf-nilai">Baca profil</button>
+      </div>
+      <div class="pf-facts">
+        <div><b>10+</b><span>tahun membangun kawasan</span></div>
+        <div><b>16</b><span>proyek sudah selesai</span></div>
+        <div><b>4</b><span>kota pengembangan</span></div>
+      </div>
+      <p class="pf-skip">Langsung ke <a href="#investasi">Investasi</a> · <a href="#cari-kos">Cari kos</a> · <a href="#kontak">Kontak</a></p>
+    </div>
+    <div class="pf-cover-img"><img src="foto/pf-cover.jpg" alt="Perempuan berdiri di padang rumput dengan latar pegunungan, dari company profile PrimaLand"></div>
+  </div>
+
+  <nav class="subnav" aria-label="Bagian company profile">
+    <button type="button" data-scroll="pf-nilai">Nilai</button>
+    <button type="button" data-scroll="pf-sambutan">Sambutan</button>
+    <button type="button" data-scroll="pf-tentang">Tentang</button>
+    <button type="button" data-scroll="pf-perjalanan">Perjalanan</button>
+    <button type="button" data-scroll="pf-visi">Visi dan misi</button>
+    <button type="button" data-scroll="pf-kapabilitas">Kapabilitas</button>
+    <button type="button" data-scroll="pf-cozykos">CozyKos</button>
+    <button type="button" data-scroll="pf-kontak">Kontak</button>
+  </nav>
+
+  <section class="block" id="pf-nilai">
+    <div class="pf-split">
+      <div class="pf-media tall"><img src="foto/pf-nilai.jpg" alt="Tangan menyentuh dahan pinus" loading="lazy"></div>
+      <div class="pf-text">
+        <p class="eyebrow">Nilai</p>
+        <h2>Nilai dan kebersamaan <span class="accent">yang mendekatkan kita.</span></h2>
+        <p>PrimaLand hadir dengan tekad kuat untuk tumbuh sebagai pengembang yang berlandaskan nilai-nilai Muslim, meyakini bahwa hunian bukan hanya tentang tempat tinggal, tetapi tentang ruang untuk membangun kehidupan yang lebih bermakna. Dengan visi yang sejalan, kami percaya setiap langkah dapat menjadi obor yang menuntun perjalanan bersama menuju masa depan yang lebih baik.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pf-sambutan">
+    <div class="block-head"><div><p class="eyebrow">Sambutan</p><h2>Pesan dari <span class="accent">pimpinan</span></h2></div></div>
+    <div class="pf-leaders">
+      <article class="card pf-leader">
+        <div class="ph"><img src="foto/komisaris-rendra.jpg" alt="H. Rendra Masdrajad Safaat, Presiden Komisaris PrimaLand" loading="lazy"></div>
+        <div class="txt">
+          <p class="eyebrow">Sambutan Presiden Komisaris</p>
+          <blockquote class="pf-pull">Kami memandang pertumbuhan bukan semata-mata dari seberapa besar perusahaan berkembang, tetapi dari seberapa luas manfaat yang dapat kami hadirkan.</blockquote>
+          <p>Sejak awal perjalanan PrimaLand, kami meyakini bahwa membangun sebuah perusahaan bukan hanya tentang menciptakan pertumbuhan, memperluas usaha, atau menghadirkan karya-karya yang dapat dilihat secara fisik. Lebih dari itu, bagi kami, setiap langkah harus memiliki nilai, arah, dan tujuan yang memberi manfaat bagi banyak orang. Karena itulah PrimaLand terus bertumbuh dengan menjadikan nilai-nilai Islami sebagai landasan dalam berpikir, bekerja, dan mengambil setiap keputusan.</p><p>Nilai tentang amanah, kejujuran, tanggung jawab, kebersamaan, serta komitmen untuk senantiasa memberikan yang terbaik menjadi bagian penting dari budaya yang kami bangun. Kami percaya bahwa keberhasilan yang berkelanjutan lahir ketika sebuah perusahaan tidak hanya mengejar pencapaian, tetapi juga menjaga kepercayaan yang telah diberikan oleh konsumen, mitra, masyarakat, dan seluruh pihak yang berjalan bersama kami.</p>
+          <details class="pf-more"><summary>Baca sambutan lengkap <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Perjalanan PrimaLand tentu tidak dibangun oleh satu orang. Di dalamnya terdapat kerja keras, dedikasi, pemikiran, dan semangat dari seluruh jajaran perusahaan yang memiliki visi yang sama. Kesamaan visi inilah yang terus menjadi energi bagi kami untuk bergerak maju, beradaptasi dengan perubahan, membuka peluang baru, sekaligus menjaga prinsip-prinsip yang telah menjadi fondasi PrimaLand sejak awal.</p><p>Kami memandang pertumbuhan bukan semata-mata dari seberapa besar perusahaan berkembang, tetapi dari seberapa luas manfaat yang dapat kami hadirkan. Setiap kawasan yang kami bangun kami harapkan mampu menjadi ruang bagi keluarga untuk tumbuh, membangun kehidupan yang baik, mempererat hubungan, serta menanamkan nilai-nilai yang dapat diwariskan dari satu generasi kepada generasi berikutnya.</p><p>Dengan semangat kebersamaan dan keyakinan yang kuat terhadap masa depan, kami percaya PrimaLand masih memiliki perjalanan panjang untuk terus berkembang. Bersama seluruh jajaran, mitra, konsumen, dan masyarakat yang telah memberikan kepercayaan kepada kami, kami akan terus melangkah, berinovasi, serta membangun perusahaan yang semakin kuat tanpa meninggalkan nilai-nilai yang menjadi akar perjalanan kami.</p><p>Semoga setiap langkah yang kami tempuh senantiasa membawa keberkahan, memberikan manfaat yang lebih luas, dan menjadikan PrimaLand bukan hanya sebagai perusahaan yang terus bertumbuh, tetapi juga sebagai bagian dari perjalanan menuju kehidupan dan masa depan yang lebih baik.</p></div></details>
+          <div class="who"><b>H. Rendra Masdrajad Safaat</b><span>Presiden Komisaris</span></div>
+        </div>
+      </article>
+      <article class="card pf-leader rev">
+        <div class="ph"><img src="foto/komisaris-bagig.jpg" alt="Bagig Mariyanto, Komisaris PrimaLand" loading="lazy"></div>
+        <div class="txt">
+          <p class="eyebrow">Sambutan Komisaris</p>
+          <blockquote class="pf-pull">Setiap langkah menuju kemajuan harus selalu memiliki makna, setiap pertumbuhan harus membawa manfaat, dan setiap karya harus menjadi bagian dari amanah yang kami jaga bersama.</blockquote>
+          <p>PrimaLand tumbuh dari sebuah keyakinan bahwa perusahaan yang baik tidak hanya dibangun melalui pencapaian bisnis, tetapi juga melalui nilai, integritas, dan tanggung jawab yang dijalankan secara konsisten. Sejak awal perjalanan, kami berupaya menjadikan nilai-nilai Islami sebagai fondasi dalam membangun perusahaan, bukan hanya sebagai prinsip, tetapi sebagai cara kami bekerja, mengambil keputusan, membangun kepercayaan, dan memberikan manfaat kepada banyak pihak. Dalam perjalanannya, kami menyadari bahwa pertumbuhan yang berkelanjutan membutuhkan lebih dari sekadar visi yang baik. Dibutuhkan tata kelola yang transparan, profesional, dan dapat dipertanggungjawabkan. Karena itu, PrimaLand terus membangun sistem kerja yang lebih terbuka, terukur, dan berorientasi pada kualitas. Kami percaya bahwa kepercayaan dari konsumen, mitra, dan masyarakat harus dijaga melalui proses kerja yang jujur, disiplin, serta komitmen untuk senantiasa memberikan yang terbaik.</p>
+          <details class="pf-more"><summary>Baca sambutan lengkap <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Kami juga menempatkan pembelajaran sebagai bagian penting dari budaya perusahaan. Perubahan zaman, perkembangan teknologi, serta meningkatnya ekspektasi masyarakat menuntut kami untuk terus memperbaiki diri. Karena itu, setiap insan di PrimaLand didorong untuk terus belajar, meningkatkan kompetensi, memperluas wawasan, serta memahami bahwa kualitas sebuah produk berawal dari kualitas manusia yang merencanakan, membangun, dan menjaganya.</p><p>Bagi kami, pengembangan sumber daya manusia bukan hanya bagian dari proses internal perusahaan, tetapi merupakan investasi jangka panjang terhadap kualitas setiap karya yang kami hadirkan. Melalui berbagai proses pembelajaran, evaluasi, kolaborasi, dan penyempurnaan sistem, kami ingin memastikan bahwa setiap proyek PrimaLand lahir dari standar kerja yang semakin baik, pemikiran yang semakin matang, dan pemahaman yang semakin kuat terhadap kebutuhan masyarakat.</p><p>Kami percaya bahwa ketika nilai-nilai Islami berjalan seiring dengan profesionalisme, transparansi, serta semangat untuk terus belajar, maka pertumbuhan yang tercipta akan memiliki fondasi yang lebih kokoh. Dengan seluruh jajaran PrimaLand yang memiliki visi yang sama, kami optimistis untuk terus melangkah maju, meningkatkan kualitas, serta menghadirkan kawasan dan hunian yang tidak hanya baik secara fisik, tetapi juga membawa nilai dan manfaat dalam kehidupan penghuninya.</p><p>Ke depan, PrimaLand akan terus berupaya menjadi perusahaan yang semakin matang, adaptif, dan terpercaya. Bukan hanya bertumbuh dalam skala, tetapi juga dalam kualitas, tata kelola, kompetensi, dan kontribusi. Karena bagi kami, setiap langkah menuju kemajuan harus selalu memiliki makna, setiap pertumbuhan harus membawa manfaat, dan setiap karya harus menjadi bagian dari amanah yang kami jaga bersama.</p></div></details>
+          <div class="who"><b>Bagig Mariyanto</b><span>Komisaris</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="pf-tentang">
+    <div class="block-head">
+      <div><p class="eyebrow">Tentang PrimaLand</p><h2>Lebih dari satu dekade <span class="accent">membangun kawasan</span></h2></div>
+      <p class="pf-italic">Visi yang sama menjadi ikatan yang membuat kami terus melangkah bersama.</p>
+    </div>
+    <div class="pf-mosaic">
+      <figure class="m1"><img src="foto/pf-kebersamaan.jpg" alt="Tangan-tangan yang saling bertumpuk" loading="lazy"></figure>
+      <figure class="m2"><img src="foto/pf-rapat.jpg" alt="Tim membahas rencana proyek di ruang rapat" loading="lazy"></figure>
+      <figure><img src="foto/pf-pekerja.jpg" alt="Pekerja konstruksi di lokasi proyek" loading="lazy"></figure>
+      <figure><img src="foto/pf-keluarga.jpg" alt="Keluarga bercengkerama di rumah" loading="lazy"></figure>
+    </div>
+    <div class="pf-cols"><p>Selama lebih dari satu dekade perjalanan, PrimaLand terus bertumbuh sebagai pengembang yang menghadirkan kawasan hunian berlandaskan nilai-nilai Islami, dengan pendekatan modern, profesional, dan berorientasi pada kualitas. Berbagai proyek prestisius yang telah dikembangkan menjadi bagian dari komitmen PrimaLand dalam menghadirkan standar baru bagi hunian Islami, bukan hanya sebagai tempat tinggal, tetapi sebagai lingkungan yang mendukung kehidupan keluarga, kebersamaan, dan nilai yang terus bertumbuh. Dengan pengalaman yang semakin matang, PrimaLand berupaya menjadikan setiap karya sebagai benchmark bagi pengembangan hunian Islami yang terpercaya, bernilai, dan relevan dengan kebutuhan masa kini.</p><p>Lebih dari satu dekade perjalanan telah membentuk PrimaLand menjadi perusahaan yang terus bertumbuh, belajar, dan memperkuat pijakannya sebagai pengembang yang berlandaskan nilai-nilai Islami. Berawal dari sebuah keyakinan sederhana untuk menghadirkan hunian yang tidak hanya layak secara fisik, tetapi juga membawa nilai, rasa aman, dan kebermanfaatan bagi penghuninya, PrimaLand berkembang dari satu langkah menuju langkah berikutnya dengan semangat yang sama: menjaga amanah dan terus menghadirkan kualitas yang lebih baik. Seiring waktu, setiap proyek menjadi bagian dari proses pembelajaran untuk memahami kebutuhan masyarakat, memperkuat kompetensi, dan membangun standar yang semakin matang. Pertumbuhan tersebut juga membawa PrimaLand pada pemahaman bahwa keberhasilan bukan hanya diukur dari besarnya skala pengembangan, tetapi dari seberapa kuat nilai, kualitas, dan kepercayaan dapat dijaga dalam setiap karya. Dari sinilah PrimaLand terus melangkah, memperluas pengalaman, memperkuat tata kelola, dan menghadirkan kawasan yang relevan dengan kebutuhan kehidupan Muslim masa kini.</p></div>
+    <article class="card board">
+      <div class="ph"><img src="foto/direksi-primaland.jpg" alt="Jajaran komisaris dan direksi PrimaLand" loading="lazy"></div>
+      <div class="txt">
+        <p class="eyebrow">Jajaran direksi</p>
+        <h3>Tim yang memimpin setiap proyek</h3>
+        <p class="mono">Berdiri, dari kanan ke kiri</p>
+        <dl>
+          <div><dt>Agung Muji Restiyanto</dt><dd>Secretary Corporate</dd></div>
+          <div><dt>Nanda</dt><dd>Direktur PL 2</dd></div>
+          <div><dt>Fakhris</dt><dd>Direktur PL 1</dd></div>
+          <div><dt>Uki</dt><dd>Direktur PL 3</dd></div>
+          <div><dt>Chusnul Syahrir</dt><dd>Corporate Finance</dd></div>
+        </dl>
+        <p class="mono">Duduk: Bagig Mariyanto (kiri) dan H. Rendra Masdrajad Safaat (kanan)</p>
+      </div>
+    </article>
+  </section>
+
+  <section class="block" id="pf-perjalanan">
+    <div class="pf-split rev">
+      <div class="pf-media wide"><img src="foto/pf-sketsa.jpg" alt="Sketsa desain bangunan di atas meja kerja" loading="lazy"></div>
+      <div class="pf-text">
+        <p class="eyebrow">Perjalanan</p>
+        <h2>Dari Malang ke Batu, <span class="accent">Bondowoso, dan Yogyakarta</span></h2>
+        <p>Dalam perjalanannya, PrimaLand tumbuh berkarya melalui berbagai proyek di Malang dan kemudian memperluas jejak pengembangannya ke sejumlah wilayah seperti Batu, Bondowoso, dan Yogyakarta. Fokus pengembangan pun semakin luas, mencakup kawasan hunian, resort, hingga rumah kost yang dirancang untuk menjawab kebutuhan masyarakat modern tanpa meninggalkan nilai-nilai yang menjadi fondasi perusahaan. Setiap proyek menjadi bagian dari proses belajar yang panjang: membaca potensi kawasan, memahami kebutuhan konsumen, merancang konsep yang tepat, menjaga kualitas konstruksi, hingga memastikan bahwa pengalaman konsumen tetap terjaga setelah proyek diserahterimakan.</p><p>Pertumbuhan tersebut tentu tidak selalu berjalan dalam garis yang mulus. Ada masa ketika langkah harus dipercepat, ada pula saat ketika perusahaan dituntut untuk berhenti sejenak, mengevaluasi, dan menyusun ulang cara untuk bergerak. Salah satu periode yang paling menantang adalah ketika pandemi Covid-19 menghadirkan ketidakpastian hampir di seluruh sektor, termasuk industri properti. Perubahan daya beli, perlambatan aktivitas, hingga berbagai keterbatasan operasional menjadi ujian nyata bagi PrimaLand.</p>
+        <details class="pf-more"><summary>Baca cara PrimaLand melewati masa pandemi <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Pada masa itulah kekuatan sebuah perusahaan tidak hanya diukur dari seberapa cepat ia mampu berkembang, tetapi dari seberapa kuat seluruh elemen di dalamnya mampu bertahan dan saling menopang. PrimaLand melalui periode tersebut dengan memperkuat komunikasi, meningkatkan efisiensi, menjaga disiplin kerja, serta memastikan seluruh jajaran memiliki arah yang sama. Setiap divisi dituntut untuk lebih adaptif, setiap individu didorong untuk mencari cara kerja yang lebih efektif, dan setiap keputusan harus dibuat dengan penuh kehati-hatian tanpa mengabaikan nilai utama perusahaan.</p><p>Semangat kebersamaan menjadi salah satu kekuatan terbesar dalam melewati masa tersebut. Ketika keadaan menjadi tidak menentu, seluruh tim belajar bahwa pertumbuhan tidak hanya lahir dari strategi bisnis, tetapi juga dari kemampuan untuk saling percaya, saling mendukung, dan berjalan dengan visi yang sama. Perbedaan tanggung jawab tidak menjadi jarak, melainkan saling melengkapi untuk menjaga agar perusahaan tetap bergerak. Dari proses inilah PrimaLand tidak hanya mampu melalui masa sulit, tetapi juga kembali menemukan ritme pertumbuhannya dengan fondasi yang lebih matang.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pf-visi">
+    <div class="block-head">
+      <div><p class="eyebrow">Visi dan misi</p><h2>Visi yang sama, <span class="accent">masa depan yang dibangun bersama</span></h2></div>
+    </div>
+    <div class="vm pf-vm">
+      <div class="pf-media"><img src="foto/pf-ayah-anak.jpg" alt="Ayah menggendong anak di taman" loading="lazy"></div>
+      <div class="card hi"><p class="eyebrow">Visi</p><blockquote>Bersyiar di jalan Allah dengan membangun peradaban Islam melalui kawasan hunian, resort, dan rumah kost seluas-luasnya dan sebanyak-banyaknya.</blockquote></div>
+      <div class="card"><p class="eyebrow">Misi</p><blockquote>Menjadi developer yang amanah dengan menghadirkan kawasan hunian, resort, dan rumah kost di berbagai penjuru negeri, sekaligus menyejahterakan seluruh stakeholder, shareholder, dan masyarakat luas melalui karya yang memberi manfaat serta membawa semangat rahmatan lil 'alamin.</blockquote></div>
+    </div>
+    <div class="pf-cols"><p>Pengalaman tersebut semakin menegaskan pentingnya tata kelola yang profesional, transparan, dan dapat dipertanggungjawabkan. Bagi PrimaLand, nilai Islami tidak berhenti pada identitas, tetapi diterjemahkan ke dalam cara perusahaan menjalankan amanah, membangun kepercayaan, menjaga kualitas, serta bertanggung jawab terhadap konsumen, mitra, karyawan, dan masyarakat. Prinsip integritas, kualitas, kepercayaan, inovasi, tanggung jawab, keberlanjutan, komitmen kepada pelanggan, serta semangat untuk mencapai yang terbaik menjadi bagian penting dari budaya kerja yang terus dikembangkan.</p><div><details class="pf-more"><summary>Baca tentang tata kelola dan kompetensi <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Pada sisi kompetensi, PrimaLand terus memperkuat kemampuannya secara menyeluruh. Proses pengembangan tidak hanya dimulai dari menemukan lahan yang potensial, tetapi juga melalui studi kelayakan dan perencanaan investasi yang matang. Dari sana, setiap kawasan dikembangkan melalui master planning, pengembangan konsep, perencanaan produk, dan arah desain yang mempertimbangkan karakter lokasi serta kebutuhan pasar. Seluruh proses konstruksi kemudian dikelola melalui pengawasan terhadap kualitas, waktu pengerjaan, vendor, dan pelaksanaan di lapangan agar setiap karya dapat memenuhi standar yang telah ditetapkan.</p><p>PrimaLand juga menyadari bahwa kualitas sebuah proyek tidak berhenti ketika bangunan selesai. Karena itu, aspek pemasaran, pelayanan konsumen, legalitas, perizinan, hingga layanan purnajual menjadi bagian penting dari ekosistem yang terus diperkuat. Kemampuan perusahaan dalam mengelola berbagai aspek tersebut menjadi salah satu fondasi bagi terciptanya kepercayaan jangka panjang dari konsumen maupun mitra. Di dalam perusahaan, proses pembelajaran juga menjadi bagian dari perjalanan yang tidak pernah berhenti. Setiap insan PrimaLand didorong untuk terus meningkatkan kompetensi, memperluas wawasan, mengikuti perubahan teknologi, serta memahami perkembangan kebutuhan masyarakat. Perusahaan percaya bahwa kualitas produk pada akhirnya selalu berawal dari kualitas manusia yang merencanakan, mengelola, dan membangunnya. Karena itu, berbagai proses evaluasi, pelatihan, diskusi, dan pengembangan kemampuan terus dilakukan untuk membentuk tim yang semakin profesional dan adaptif.</p></div></details></div></div>
+  </section>
+
+  <section class="block" id="pf-kapabilitas">
+    <div class="block-head">
+      <div><p class="eyebrow">Kapabilitas</p><h2>Dari kajian lahan <span class="accent">sampai setelah serah terima</span></h2></div>
+      <p>PrimaLand membangun kapabilitasnya secara menyeluruh, mulai dari pencarian dan kajian kelayakan lahan, perencanaan kawasan dan pengembangan konsep, arahan arsitektur, hingga manajemen konstruksi dan pengawasan kualitas. Kompetensi tersebut diperkuat dengan kemampuan dalam pemasaran, pelayanan konsumen, legalitas dan perizinan, serta pengelolaan properti dan layanan purnajual. Dengan proses kerja yang terintegrasi, profesional, dan terus berkembang, PrimaLand memastikan setiap proyek direncanakan dengan matang, dibangun dengan standar yang terjaga, serta mampu memberikan nilai jangka panjang bagi penghuni, investor, dan seluruh stakeholder dari PrimaLand.</p>
+    </div>
+    <div class="cap">
+      <div class="card"><span class="n">01</span><h4>Kajian lahan</h4><p>Mencari lahan potensial dan menghitung kelayakan investasinya.</p></div>
+      <div class="card"><span class="n">02</span><h4>Perencanaan</h4><p>Menyusun master plan, konsep kawasan, dan product mix.</p></div>
+      <div class="card"><span class="n">03</span><h4>Desain</h4><p>Arah arsitektur yang mengikuti karakter lokasi dan kebutuhan pasar.</p></div>
+      <div class="card"><span class="n">04</span><h4>Konstruksi</h4><p>Pengawasan kualitas, waktu pengerjaan, vendor, dan pekerjaan di lapangan.</p></div>
+      <div class="card"><span class="n">05</span><h4>Pemasaran</h4><p>Komunikasi produk, layanan calon konsumen, dan proses transaksi.</p></div>
+      <div class="card"><span class="n">06</span><h4>Legalitas</h4><p>Kejelasan dokumen, perizinan, dan tata kelola proyek.</p></div>
+      <div class="card hi"><span class="n">07</span><h4>Pengelolaan</h4><p>Pemeliharaan, fasilitas, keluhan, dan layanan purnajual setelah proyek selesai.</p></div>
+    </div>
+    <div class="pf-sub">
+      <div class="pf-split">
+        <div class="pf-media square"><img src="foto/pf-siluet.jpg" alt="Keluarga bermain di padang rumput saat senja" loading="lazy"></div>
+        <div class="pf-text">
+          <h3>Membangun melampaui hari ini</h3>
+          <p>Lebih dari satu dekade perjalanan telah membentuk PrimaLand dengan kapabilitas yang tumbuh melalui pengalaman, proses pembelajaran, dan keberanian untuk terus menyempurnakan setiap langkah. Bagi kami, pengembangan properti bukan hanya tentang membangun sebuah bangunan hingga selesai, tetapi tentang mengelola keseluruhan proses secara utuh, dimulai jauh sebelum pembangunan berlangsung dan terus berlanjut setelah sebuah proyek diserahterimakan. Karena itu, setiap pengembangan selalu diawali dengan pemahaman terhadap potensi lahan, karakter kawasan, kebutuhan pasar, kelayakan investasi, serta kemungkinan pertumbuhan jangka panjang yang dapat diciptakan. Dari proses tersebut, PrimaLand membangun kemampuan dalam menyusun master plan, merancang konsep kawasan, menentukan product mix, hingga mengembangkan arah desain yang relevan dengan karakter setiap proyek.</p>
+          <details class="pf-more"><summary>Baca selengkapnya <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Kami percaya bahwa sebuah kawasan yang baik harus memiliki keseimbangan antara fungsi, estetika, kenyamanan, nilai investasi, dan kualitas kehidupan yang ingin dibangun di dalamnya. Pendekatan inilah yang menjadi dasar bagi PrimaLand dalam menghadirkan hunian, resort, maupun rumah kost yang tidak hanya menarik secara visual, tetapi juga memiliki pertimbangan yang matang dari sisi penggunaan, keberlanjutan, dan nilai jangka panjang.</p><p>Pada tahap pembangunan, kapabilitas PrimaLand diperkuat melalui pengelolaan konstruksi dan project management yang terstruktur. Setiap proyek membutuhkan koordinasi yang disiplin antara perencanaan, pelaksanaan, vendor, pengawasan lapangan, waktu pengerjaan, serta kontrol terhadap kualitas. Kami terus mengembangkan sistem kerja yang semakin terukur untuk memastikan bahwa setiap detail dapat dieksekusi sesuai dengan standar yang telah ditetapkan.</p></div></details>
+        </div>
+      </div>
+      <div class="pf-split rev">
+        <div class="pf-media tall"><img src="foto/pf-masterplan.jpg" alt="Tim PrimaLand membahas master plan kawasan" loading="lazy"></div>
+        <div class="pf-text">
+          <h3>Dibangun dari pengalaman, diperkuat keahlian, tumbuh dengan tujuan</h3>
+          <p>PrimaLand juga memandang property management sebagai bagian penting dari keberlanjutan sebuah proyek. Kawasan yang baik harus mampu mempertahankan kualitasnya, dikelola dengan baik, dan terus memberikan pengalaman yang positif bagi penghuninya. Karena itu, perhatian terhadap pemeliharaan, pengelolaan fasilitas, serta kualitas lingkungan menjadi bagian dari kompetensi yang terus dikembangkan untuk memastikan bahwa nilai sebuah properti tidak berhenti pada saat pembangunan selesai.</p>
+          <p>Karena bagi PrimaLand, kemampuan terbaik bukan hanya tentang apa yang telah berhasil kami bangun hari ini, tetapi tentang seberapa siap kami menciptakan sesuatu yang lebih baik untuk hari esok.</p>
+          <details class="pf-more"><summary>Baca selengkapnya <span class="ms" aria-hidden="true">expand_more</span></summary><div class="body"><p>Bagi PrimaLand, kualitas tidak hanya terlihat pada hasil akhirnya, tetapi juga lahir dari proses yang dijalankan dengan benar sejak awal. Kemampuan tersebut berjalan beriringan dengan perhatian terhadap aspek legalitas, perizinan, dan kepatuhan. Kejelasan dokumen, keamanan legal, serta tata kelola yang dapat dipertanggungjawabkan menjadi bagian penting dari setiap pengembangan. Kami memahami bahwa kepercayaan konsumen maupun investor tidak hanya dibangun melalui desain dan kualitas bangunan, tetapi juga melalui rasa aman terhadap setiap proses yang menyertainya. Karena itu, kehati-hatian, transparansi, dan profesionalisme menjadi prinsip yang terus dijaga dalam perjalanan setiap proyek. Di sisi pasar, PrimaLand terus memperkuat kemampuan dalam memahami konsumen dan membangun pengalaman yang menyeluruh. Mulai dari strategi pemasaran, komunikasi produk, pelayanan calon konsumen, hingga proses transaksi dan layanan setelah pembelian, seluruhnya menjadi bagian dari satu perjalanan yang saling terhubung. Kami percaya bahwa sebuah hubungan dengan konsumen tidak berakhir ketika unit terjual. Justru pada titik tersebut, kepercayaan yang telah dibangun harus terus dijaga melalui pelayanan, respon yang baik, pengelolaan keluhan, serta layanan purnajual yang semakin matang.</p><p>Di balik seluruh kapabilitas tersebut terdapat satu faktor yang paling menentukan: manusia. PrimaLand percaya bahwa kualitas sebuah proyek selalu berawal dari kualitas orang-orang yang merencanakan, membangun, mengelola, dan melayaninya. Karena itu, proses belajar menjadi bagian yang tidak terpisahkan dari budaya perusahaan. Evaluasi, peningkatan kompetensi, kolaborasi antardivisi, serta keterbukaan terhadap perkembangan teknologi dan perubahan kebutuhan masyarakat terus dilakukan untuk membentuk tim yang semakin adaptif, profesional, dan siap menghadapi tantangan berikutnya. Pengalaman melewati berbagai fase pertumbuhan, termasuk masa-masa penuh ketidakpastian, semakin memperkuat cara PrimaLand bekerja. Setiap tantangan memberikan pemahaman baru tentang pentingnya koordinasi, tata kelola, efisiensi, dan kemampuan untuk mengambil keputusan dengan tepat. Dari sanalah kami belajar bahwa kapabilitas bukan sesuatu yang bersifat statis. Ia harus terus berkembang seiring bertambahnya pengalaman, berubahnya kebutuhan pasar, dan semakin tingginya standar yang ingin kami capai. Hari ini, PrimaLand melihat seluruh kompetensi tersebut sebagai satu ekosistem yang saling terhubung, dari pengembangan lahan, perencanaan, desain, konstruksi, pemasaran, legalitas, hingga pengelolaan setelah proyek selesai. Integrasi inilah yang memungkinkan kami untuk melihat setiap proyek secara lebih menyeluruh dan menjaga kualitas pada setiap tahapan perjalanan. Ke depan, PrimaLand akan terus memperkuat kapabilitas tersebut sebagai fondasi untuk tumbuh lebih jauh. Bukan hanya dengan memperluas wilayah pengembangan atau menambah jumlah proyek, tetapi dengan meningkatkan standar kerja, memperdalam kompetensi, membangun sistem yang semakin kuat, dan menghadirkan karya yang semakin relevan bagi kebutuhan masyarakat.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pf-cozykos">
+    <div class="block-head">
+      <div><p class="eyebrow">CozyKos</p><h2>Lini rumah kos <span class="accent">dari PrimaLand</span></h2></div>
+      <p>CozyKos membawa pengalaman PrimaLand ke rumah kos, dengan fokus pada bagian yang paling menentukan bagi investor dan penghuni: pengelolaan setelah serah terima.</p>
+    </div>
+    <div class="layers">
+      <div class="card layer"><p class="eyebrow">Proof over promise</p><h3>Kami bilang sudah, bukan akan.</h3><p class="muted">Klaim kami selalu disertai data, periode, dan sumbernya.</p></div>
+      <div class="card layer"><p class="eyebrow">Konsistensi</p><h3>Standar yang sama di setiap kawasan.</h3><p class="muted">Kualitas dibangun dari konsistensi di setiap titik layanan, bukan dari kata premium.</p></div>
+      <div class="card layer hi"><p class="eyebrow">Setelah bangunannya jadi</p><h3>Nilainya dimulai setelah serah terima.</h3></div>
+    </div>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn btn-primary" href="#beranda">Masuk ke CozyKos <span class="ms" aria-hidden="true">arrow_forward</span></a>
+      <a class="btn btn-ghost" href="#investasi">Saya ingin investasi</a>
+      <a class="btn btn-ghost" href="#cari-kos">Saya cari kos</a>
+    </div>
+    <div class="block-head" style="margin-top:56px"><div><p class="eyebrow">Tim CozyKos</p><h3>Orang-orang yang menjalankan kawasan</h3></div><p>Jumlah personel masih contoh. Bagian ini bisa diisi foto tim asli.</p></div>
+    <div class="team">
+      <div class="card"><h4>Management Estate</h4><p>Menjalankan operasional kawasan setiap hari.</p><span class="mono">[n] orang</span></div>
+      <div class="card"><h4>Tenant service</h4><p>Menerima penghuni baru dan menangani laporan.</p><span class="mono">[n] orang</span></div>
+      <div class="card"><h4>Maintenance</h4><p>Perawatan terjadwal dan perbaikan.</p><span class="mono">[n] orang</span></div>
+      <div class="card"><h4>Housekeeping</h4><p>Kebersihan kamar dan area bersama.</p><span class="mono">[n] orang</span></div>
+      <div class="card"><h4>Security</h4><p>Keamanan dan akses kawasan.</p><span class="mono">[n] orang</span></div>
+      <div class="card"><h4>Investor relations</h4><p>Pendampingan dan laporan untuk investor.</p><span class="mono">[n] orang</span></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="band">
+      <img class="bg" src="foto/pf-penutup.jpg" alt="" loading="lazy">
+      <div class="hero-body">
+        <p class="eyebrow on-img">Penutup</p>
+        <h2>Setiap ruang yang kami bangun, dibangun untuk memberi makna lebih bagi hidup Anda.</h2>
+        <p class="lead">Setiap karya PrimaLand dibangun dengan satu tujuan yang melampaui nilai sebuah properti: menghadirkan manfaat yang nyata bagi mereka yang mempercayakannya kepada kami. Melalui hunian, ruang usaha, rumah kost, hingga aset hospitality, setiap proyek dirancang untuk memberikan rasa aman, kenyamanan, peluang, dan nilai yang dapat terus bertumbuh.</p>
+        <div class="btn-row">
+          <a class="btn btn-light" href="#beranda">Masuk ke CozyKos <span class="ms" aria-hidden="true">arrow_forward</span></a>
+          <button class="btn btn-ghost" style="color:var(--on-image);border-color:rgba(255,255,255,.45)" type="button" data-compro><span class="ms" aria-hidden="true">download</span>Unduh company profile</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pf-kontak">
+    <div class="duo">
+      <div class="card ccard"><span class="ms" style="color:var(--accent);font-size:28px" aria-hidden="true">location_on</span><h3>Kantor pusat PrimaLand</h3><p class="muted">Jl. Akordion Utara, Ruko Kav. 1<br>Perumahan De Prima Tunggul Wulung<br>Kota Malang, Jawa Timur</p>
+        <div class="copy-row"><span><span class="mono">Call center</span><br><b id="ccNum2">081 333 76 3333</b></span><button class="btn btn-ghost btn-sm" type="button" data-copy="081333763333" data-copy-target="ccNum2"><span class="ms" aria-hidden="true">content_copy</span>Salin</button></div>
+        <div class="btn-row"><a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=Ruko+Kav.+1+Perumahan+De+Prima+Tunggulwulung+Jl.+Akordion+Utara+Malang" target="_blank" rel="noopener">Buka di Google Maps <span class="ms" aria-hidden="true">north_east</span></a><a class="btn btn-ghost btn-sm" href="https://www.primaland.id" target="_blank" rel="noopener">primaland.id <span class="ms" aria-hidden="true">north_east</span></a></div></div>
+      <div class="card hirai">
+        <p class="eyebrow">Juga dari PrimaLand</p>
+        <h3>Hirai Hills</h3>
+        <p class="muted">Villa berkonsep Jepang di Kota Batu. Hirai Hills punya identitas dan panduan brand sendiri, sehingga tampil terpisah dari CozyKos.</p>
+        <a class="btn btn-ghost" href="https://www.instagram.com/hiraihills/" target="_blank" rel="noopener">Instagram Hirai Hills <span class="ms" aria-hidden="true">north_east</span></a>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= BERANDA ================= -->
+<section class="page" data-page="beranda" hidden>
+  <div class="hero">
+    <img class="ill" data-photo="hero-beranda" data-scene="kawasan" data-seed="11" data-w="1800" data-h="1000" alt="Ilustrasi sementara kawasan CozyKos dengan latar pegunungan Malang">
+    <div class="hero-proof">
+      <span class="mono">Cozy Proof · per Sep 2026</span>
+      <strong>100%</strong>
+      <span>Okupansi Sigura-gura CozyKos</span>
+    </div>
+    <div class="hero-body">
+      <p class="eyebrow on-img">Rumah kos terkelola di Kota Malang</p>
+      <h1>Rumah kos?<br>Ya CozyKos.</h1>
+      <p class="lead">Yang kami bangun bukan cuma kosnya. Kami membangun sistem supaya setelah dihuni, semuanya tetap berjalan.</p>
+      <div class="btn-row">
+        <a class="btn btn-light" href="#investasi">Saya ingin investasi <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        <a class="btn btn-ghost" style="color:var(--on-image);border-color:rgba(255,255,255,.45)" href="#cari-kos">Saya cari kos</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" style="margin-top:14px" aria-label="Pengembang CozyKos">
+    <div class="pl-band">
+      <div class="pl-intro">
+        <img class="pl-logo logo-on-light" src="foto/logo-primaland-dark.png" alt="PrimaLand" width="124" height="40"><img class="pl-logo logo-on-dark" src="foto/logo-primaland.png" alt="" aria-hidden="true" width="124" height="40">
+        <h2>Di balik CozyKos ada PrimaLand.</h2>
+        <p>CozyKos adalah lini rumah kos dari PrimaLand, pengembang yang sudah lebih dari satu dekade membangun kawasan hunian, resort, dan rumah kos.</p>
+        <a class="btn btn-primary btn-sm" href="#profil">Kenal PrimaLand <span class="ms" aria-hidden="true">arrow_forward</span></a>
+      </div>
+      <div class="pl-facts">
+        <div><b>10+</b><span>tahun membangun kawasan</span></div>
+        <div><b>16</b><span>proyek sudah selesai</span></div>
+        <div><b>4</b><span>kota: Malang, Batu, Bondowoso, dan Yogyakarta</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Proof over promise</p><h2>Sudah. <span class="accent">Bukan akan.</span></h2></div>
+      <p>Kami lebih suka menunjukkan yang sudah berjalan. Setiap angka di bawah ini punya periode dan sumber yang jelas.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="top"><span class="num">100%</span><span class="tag tag-ex">Contoh</span></div><span class="lbl">Okupansi Sigura-gura CozyKos</span><span class="src">Per Sep 2026 · Data Management Estate</span></div>
+      <div class="stat"><div class="top"><span class="num">3</span><span class="tag tag-ex">Contoh</span></div><span class="lbl">Kawasan kos sudah beroperasi</span><span class="src">Sigura-gura · Brawijaya · Maahyra</span></div>
+      <div class="stat"><div class="top"><span class="num" id="statWl">0</span><span class="tag tag-ex">Contoh</span></div><span class="lbl">Calon penghuni di waiting list</span><span class="src">Per Sep 2026 · Semua lokasi</span></div>
+      <div class="stat"><div class="top"><span class="num">8</span><span class="tag tag-ex">Contoh</span></div><span class="lbl">Lini ekosistem yang sudah berjalan</span><span class="src">MyCozyKos sampai CozyShuttle</span></div>
+    </div>
+    <p class="note">Di website final, angka ini dibaca langsung dari spreadsheet yang diisi tim, jadi selalu terbaru.</p>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Dua kebutuhan</p><h2>Satu nama yang <span class="accent">sama.</span></h2></div>
+      <p>Investor mencari aset yang tetap terisi. Penyewa mencari kos yang terurus. Keduanya dijawab oleh sistem yang sama.</p>
+    </div>
+    <div class="doors">
+      <article class="card door">
+        <div class="img"><img class="ill" data-photo="pintu-investor" data-scene="gedung" data-seed="4" data-w="1200" data-h="675" alt="Ilustrasi sementara gedung kos CozyKos"></div>
+        <div class="door-body">
+          <p class="eyebrow">Untuk investor</p>
+          <h3>Investasi rumah kos yang sudah ada sistem pengelolanya</h3>
+          <ul class="checks">
+            <li><span class="ms" aria-hidden="true">check_circle</span>Setelah serah terima, kos dijalankan oleh Management Estate</li>
+            <li><span class="ms" aria-hidden="true">check_circle</span>Okupansi dan laporan aset dipantau lewat MyCozyKos</li>
+            <li><span class="ms" aria-hidden="true">check_circle</span>Track record proyek bisa dicek, lengkap dengan datanya</li>
+          </ul>
+          <a class="link-arrow" href="#investasi">Lihat halaman investasi <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </article>
+      <article class="card door">
+        <div class="img"><img class="ill" data-photo="pintu-penyewa" data-scene="kamar" data-seed="21" data-w="1200" data-h="675" alt="Ilustrasi sementara kamar kos CozyKos"></div>
+        <div class="door-body">
+          <p class="eyebrow">Untuk penyewa</p>
+          <h3>Kos yang punya tim pengurus, bukan cuma kamar</h3>
+          <ul class="checks">
+            <li><span class="ms" aria-hidden="true">check_circle</span>Kamar dicek dan dibersihkan sebelum kamu masuk</li>
+            <li><span class="ms" aria-hidden="true">check_circle</span>Keluhan dilaporkan lewat MyCozyKos, lalu ditangani tim</li>
+            <li><span class="ms" aria-hidden="true">check_circle</span>CozyShuttle, CozyCoff, dan CozyLaundry ada di kawasan</li>
+          </ul>
+          <a class="link-arrow" href="#cari-kos">Cari kamar tersedia <span class="ms" aria-hidden="true">arrow_forward</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Ekosistem</p><h2>Satu kos. <span class="accent">Satu sistem.</span></h2></div>
+      <p>Semua lini CozyKos bekerja untuk satu hasil: kos tetap hidup, terkelola, dan dicari setelah bangunannya selesai. Pilih salah satu untuk melihat perannya.</p>
+    </div>
+    <div class="card eco">
+      <div class="eco-map" id="ecoMap" role="group" aria-label="Peta ekosistem CozyKos"></div>
+      <div class="eco-detail" id="ecoDetail" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Setelah bangunannya jadi</p><h2>Nilainya dimulai <span class="accent">setelah serah terima.</span></h2></div>
+      <p>Developer pada umumnya berhenti di serah terima. Di CozyKos, serah terima adalah awal pekerjaan kami.</p>
+    </div>
+    <div class="card after">
+      <div class="track" role="region" aria-label="Perbandingan alur developer umum dan CozyKos" tabindex="0">
+        <div class="track-grid">
+          <div></div>
+          <div class="track-head" style="grid-column:span 3">Sebelum serah terima</div>
+          <div class="track-head after-h" style="grid-column:span 4">Setelah serah terima</div>
+          <div class="track-row-label">Developer umum</div>
+          <div class="tstep">Spesifikasi</div><div class="tstep">Pembangunan</div><div class="tstep">Serah terima</div>
+          <div class="tstep stop">Selesai di sini</div><div class="tstep void"></div><div class="tstep void"></div><div class="tstep void"></div>
+          <div class="track-row-label">CozyKos</div>
+          <div class="tstep cz">Spesifikasi</div><div class="tstep cz">Pembangunan</div><div class="tstep cz">Serah terima</div>
+          <div class="tstep cz post">Penghuni masuk</div><div class="tstep cz post">Operasional harian</div><div class="tstep cz post">Okupansi terjaga</div><div class="tstep cz post">Investor tenang</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Proyek</p><h2>Proyek CozyKos <span class="accent">di Kota Malang</span></h2></div>
+      <div class="chips" id="homeChips" role="group" aria-label="Saring proyek">
+        <button class="chip" type="button" data-f="semua" aria-pressed="true">Semua</button>
+        <button class="chip" type="button" data-f="operasi" aria-pressed="false">Sudah beroperasi</button>
+        <button class="chip" type="button" data-f="investor" aria-pressed="false">Dibuka untuk investor</button>
+      </div>
+    </div>
+    <div id="homeProjects" class="plist"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Perceived quality</p><h2>CozyKos <span class="accent">Standard</span></h2></div>
+      <p>Kalau ada nama CozyKos, minimal standar ini yang harus ada. Bukan cuma siap dihuni, tapi siap dikelola.</p>
+    </div>
+    <div class="std" id="stdHome"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Cerita</p><h2>Dari yang <span class="accent">sudah merasakan</span></h2></div>
+      <p>Cerita investor dan penghuni ini masih contoh. Nanti diganti dengan cerita asli, lengkap dengan foto atau videonya.</p>
+    </div>
+    <div class="stories">
+      <article class="card story">
+        <div class="timeline-mini"><span>Investor sejak 2023</span><span class="ms" aria-hidden="true">arrow_forward</span><span>Investasi lagi 2025</span><span class="tag tag-ex">Contoh</span></div>
+        <blockquote>Saya tidak perlu datang ke Malang tiap bulan. Okupansi dan laporannya saya lihat lewat MyCozyKos.</blockquote>
+        <div class="who"><span class="avatar">BS</span><div><b>Pak B. S.</b><span>Investor Sigura-gura dan Maahyra</span></div></div>
+      </article>
+      <article class="card story">
+        <div class="timeline-mini"><span>Penghuni sejak 2024</span><span class="tag tag-ex">Contoh</span></div>
+        <blockquote>Keran kamar bocor, saya lapor pagi lewat aplikasi. Siangnya sudah diperbaiki, dan saya dapat kabar kalau sudah selesai.</blockquote>
+        <div class="who"><span class="avatar">NA</span><div><b>Nadia A.</b><span>Penghuni Brawijaya CozyKos</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Wawasan</p><h2>Belajar sebelum <span class="accent">memutuskan</span></h2></div>
+      <a class="link-arrow" href="#wawasan">Semua artikel <span class="ms" aria-hidden="true">arrow_forward</span></a>
+    </div>
+    <div class="agrid" id="homeArticles"></div>
+  </section>
+
+  <section class="block">
+    <div class="band">
+      <img class="ill" data-photo="band-beranda" data-scene="kawasan" data-seed="29" data-mood="dusk" data-w="1800" data-h="900" alt="Ilustrasi sementara kawasan CozyKos saat senja">
+      <div class="hero-body">
+        <p class="eyebrow on-img">Kota Malang</p>
+        <h2>Ingat investasi.<br>Ingat CozyKos.</h2>
+        <div class="btn-row">
+          <a class="btn btn-light" href="#investasi" data-goto="survei">Jadwalkan survei proyek</a>
+          <a class="btn btn-ghost" style="color:var(--on-image);border-color:rgba(255,255,255,.45)" href="#cari-kos">Cek kamar tersedia</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= INVESTASI ================= -->
+<section class="page" data-page="investasi" hidden>
+  <div class="hero hero-sm">
+    <img class="ill" data-photo="hero-investasi" data-scene="gedung" data-seed="8" data-w="1800" data-h="900" alt="Ilustrasi sementara gedung kos CozyKos">
+    <div class="hero-body">
+      <p class="eyebrow on-img">Investasi rumah kos</p>
+      <h1>Pilih asetnya.<br>Periksa sistemnya.</h1>
+      <p class="lead">Bangunan bisa dibandingkan. Lokasi dan fasilitas juga. Yang membedakan adalah siapa yang menjalankan kos setelah dibeli.</p>
+      <div class="btn-row">
+        <button class="btn btn-light" type="button" data-scroll="survei">Jadwalkan survei</button>
+        <button class="btn btn-ghost" style="color:var(--on-image);border-color:rgba(255,255,255,.45)" type="button" data-scroll="proof">Lihat data okupansi</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="subnav" aria-label="Bagian halaman investasi">
+    <button type="button" data-scroll="proof">Cozy Proof</button>
+    <button type="button" data-scroll="unit">Unit tersedia</button>
+    <button type="button" data-scroll="alur">Alur investasi</button>
+    <button type="button" data-scroll="cek">Cek sebelum investasi</button>
+    <button type="button" data-scroll="cerita">Cerita investor</button>
+    <button type="button" data-scroll="faq-inv">FAQ</button>
+    <button type="button" data-scroll="survei">Jadwalkan survei</button>
+  </nav>
+
+  <section class="block" id="proof">
+    <div class="block-head">
+      <div><p class="eyebrow">Cozy Proof</p><h2>Okupansi, <span class="accent">bulan per bulan.</span></h2></div>
+      <p>Data proyek yang sudah beroperasi, bukan proyeksi. Pilih proyek untuk melihat okupansinya selama 12 bulan terakhir.</p>
+    </div>
+    <div class="card chart-card">
+      <div class="chart-top">
+        <div class="chips" id="proofChips" role="group" aria-label="Pilih proyek"></div>
+        <button class="btn btn-sm btn-ghost" type="button" id="tblToggle" aria-expanded="false"><span class="ms" aria-hidden="true">table_chart</span>Lihat tabel</button>
+      </div>
+      <div>
+        <h3 id="chartTitle" style="font-size:1.1rem;margin-bottom:4px"></h3>
+        <p class="mono">Okupansi kamar (%) · Okt 2025 sampai Sep 2026 · Sumber: data internal Management Estate · <span style="color:var(--warn)">contoh</span></p>
+      </div>
+      <div class="chart-box" id="chartBox"></div>
+      <div class="tbl-wrap" id="tblWrap" hidden></div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+  </section>
+
+  <section class="block" id="unit">
+    <div class="block-head">
+      <div><p class="eyebrow">Unit investasi</p><h2>Proyek yang <span class="accent">sedang dibuka</span></h2></div>
+      <p>Setiap unit dijual bersama sistem pengelolaannya. Harga dan jumlah unit di bawah ini masih contoh.</p>
+    </div>
+    <div class="card filters">
+      <div class="frow">
+        <div class="field"><label for="uLok">Lokasi</label><select id="uLok"><option value="semua">Semua lokasi</option></select></div>
+        <div class="field"><label for="uTipe">Kapasitas</label><select id="uTipe"><option value="semua">Semua kapasitas</option><option value="kecil">Sampai 12 kamar</option><option value="besar">Lebih dari 12 kamar</option></select></div>
+        <div class="field"><span class="lab">Status</span>
+          <div class="chips" id="uStatus" role="group" aria-label="Status unit">
+            <button class="chip" type="button" data-s="semua" aria-pressed="true">Semua</button>
+            <button class="chip" type="button" data-s="tersedia" aria-pressed="false">Unit tersedia</button>
+            <button class="chip" type="button" data-s="pra" aria-pressed="false">Pra-peluncuran</button>
+          </div>
+        </div>
+      </div>
+      <div class="fbar"><span class="mono" id="uCount"></span><button class="reset" type="button" id="uReset">Reset filter <span class="ms" aria-hidden="true">close</span></button></div>
+    </div>
+    <div id="unitList" class="plist"></div>
+  </section>
+
+  <section class="block" id="alur">
+    <div class="block-head">
+      <div><p class="eyebrow">Alur investasi</p><h2>Enam langkah, <span class="accent">tiga di antaranya setelah serah terima</span></h2></div>
+      <p>Kebanyakan developer selesai di langkah ketiga. Di CozyKos, langkah 4 sampai 6 adalah inti dari yang Anda beli.</p>
+    </div>
+    <div class="steps">
+      <div class="card stepc"><span class="n">01</span><h4>Konsultasi dan survei</h4><p>Kunjungi kawasan yang sudah berjalan dan lihat operasionalnya langsung.</p></div>
+      <div class="card stepc"><span class="n">02</span><h4>Pilih unit dan legalitas</h4><p>Pilih tipe unit, periksa dokumen, lalu tanda tangan perjanjian.</p></div>
+      <div class="card stepc"><span class="n">03</span><h4>Pembangunan</h4><p>Progres pembangunan dilaporkan berkala sampai siap serah terima.</p></div>
+      <div class="card stepc hi"><span class="n">04</span><h4>Serah terima dan penghuni masuk</h4><p>Kamar dicek dengan CozyKos Standard, lalu diisi dari waiting list.</p></div>
+      <div class="card stepc hi"><span class="n">05</span><h4>Dikelola Management Estate</h4><p>Tenant, kebersihan, keamanan, dan perawatan dijalankan tim setiap hari.</p></div>
+      <div class="card stepc hi"><span class="n">06</span><h4>Dipantau lewat MyCozyKos</h4><p>Okupansi dan laporan aset bisa Anda lihat kapan saja.</p></div>
+    </div>
+    <p class="step-caption"><span class="ms" aria-hidden="true">insights</span>Langkah 04 sampai 06 berjalan selama Anda memiliki aset</p>
+  </section>
+
+  <section class="block" id="cek">
+    <div class="block-head">
+      <div><p class="eyebrow">Cek sebelum investasi</p><h2>Lima hal yang harus ada <span class="accent">di investasi kos</span></h2></div>
+      <p>Ajukan lima pertanyaan ini ke developer mana pun, termasuk kami. Centang yang sudah dipenuhi developer yang sedang Anda pertimbangkan.</p>
+    </div>
+    <div class="card cek" id="cekList"></div>
+  </section>
+
+  <section class="block" id="cerita">
+    <div class="block-head">
+      <div><p class="eyebrow">Loyalty</p><h2>Investor yang <span class="accent">kembali lagi</span></h2></div>
+      <p>Tanda paling kuat bukan investor baru, tapi investor lama yang menunggu proyek berikutnya. Cerita di bawah masih contoh.</p>
+    </div>
+    <div class="stories">
+      <article class="card story">
+        <div class="timeline-mini"><span>2023 Sigura-gura</span><span class="ms" aria-hidden="true">arrow_forward</span><span>2025 Maahyra</span><span class="ms" aria-hidden="true">arrow_forward</span><span>2026 Harmoni</span><span class="tag tag-ex">Contoh</span></div>
+        <blockquote>Unit pertama saya penuh sejak bulan ketiga. Waktu Harmoni dibuka, saya tidak perlu banyak pertimbangan.</blockquote>
+        <div class="who"><span class="avatar">HW</span><div><b>Ibu H. W.</b><span>Investor sejak 2023, Surabaya</span></div></div>
+      </article>
+      <article class="card story">
+        <div class="timeline-mini"><span>2024 Brawijaya</span><span class="tag tag-ex">Contoh</span></div>
+        <blockquote>Yang membuat saya yakin bukan brosurnya, tapi data okupansi proyek sebelumnya yang ditunjukkan dengan periode yang jelas.</blockquote>
+        <div class="who"><span class="avatar">RA</span><div><b>Pak R. A.</b><span>Investor sejak 2024, Jakarta</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="faq-inv">
+    <div class="block-head"><div><p class="eyebrow">FAQ investor</p><h2>Pertanyaan yang <span class="accent">sering diajukan</span></h2></div><p>Jawaban di bawah masih bersifat umum. Angka dan ketentuan detail diisi tim sebelum website tayang.</p></div>
+    <div class="faq">
+      <details><summary>Siapa yang mengelola kos setelah serah terima? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Management Estate CozyKos. Tim ini sudah menjalankan proyek kami yang beroperasi: mengurus penghuni, kebersihan, keamanan, perawatan, dan laporan ke investor.</p></details>
+      <details><summary>Bagaimana saya memantau aset saya? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Lewat MyCozyKos. Di sana Anda bisa melihat okupansi, status kamar, dan laporan berkala tanpa harus datang ke lokasi.</p></details>
+      <details><summary>Bagaimana kalau ada kamar yang kosong? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Kamar kosong diisi dari waiting list kawasan terlebih dahulu. Data waiting list setiap proyek kami tampilkan di bagian Cozy Proof.</p></details>
+      <details><summary>Apa saja dokumen legalitas yang saya terima? <span class="ms" aria-hidden="true">expand_more</span></summary><p>[Diisi tim: jenis sertifikat, perizinan bangunan, dan perjanjian yang diterima investor.]</p></details>
+      <details><summary>Berapa biaya pengelolaan dan bagaimana skemanya? <span class="ms" aria-hidden="true">expand_more</span></summary><p>[Diisi tim: skema dan besaran biaya pengelolaan Management Estate.]</p></details>
+      <details><summary>Apakah saya bisa survei lokasi dulu? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Bisa, dan kami sarankan. Survei paling berguna di kawasan yang sudah beroperasi, supaya Anda melihat sistemnya berjalan, bukan hanya maket.</p></details>
+    </div>
+  </section>
+
+  <section class="block" id="survei">
+    <div class="card form-card">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="eyebrow">Jadwalkan survei</p>
+        <h2>Lihat sistemnya <span class="accent">berjalan langsung.</span></h2>
+        <p class="muted">Kami ajak Anda ke kawasan yang sudah beroperasi: bertemu tim Management Estate, melihat kamar, dan melihat MyCozyKos dipakai.</p>
+        <ul class="checks"><li><span class="ms" aria-hidden="true">check</span>Tur kawasan sekitar 60 menit</li><li><span class="ms" aria-hidden="true">check</span>Presentasi data okupansi dan unit tersedia</li><li><span class="ms" aria-hidden="true">check</span>Tanpa kewajiban membeli</li></ul>
+        <div class="btn-row"><button class="btn btn-ghost btn-sm" type="button" data-compro><span class="ms" aria-hidden="true">download</span>Unduh company profile PrimaLand</button></div>
+      </div>
+      <form id="formSurvei" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="sNama">Nama lengkap</label><input type="text" id="sNama" autocomplete="name" placeholder="Budi Santoso"><span class="err" data-for="sNama"></span></div>
+          <div class="field"><label for="sWa">Nomor WhatsApp</label><input type="tel" id="sWa" autocomplete="tel" placeholder="0812 3456 7890"><span class="err" data-for="sWa"></span></div>
+          <div class="field"><label for="sProyek">Proyek yang diminati</label><select id="sProyek"></select></div>
+          <div class="field"><label for="sWaktu">Waktu survei</label><select id="sWaktu"><option>Hari kerja, pagi</option><option>Hari kerja, siang</option><option>Akhir pekan</option></select></div>
+        </div>
+        <div class="field"><label for="sCatatan">Catatan (opsional)</label><textarea id="sCatatan" placeholder="Misalnya: ingin melihat unit Tipe B"></textarea></div>
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Kirim permintaan survei</button></div>
+        <div id="sDone" hidden></div>
+      </form>
+    </div>
+  </section>
+</section>
+
+<!-- ================= CARI KOS ================= -->
+<section class="page" data-page="cari-kos" hidden>
+  <div class="hero hero-sm">
+    <img class="ill" data-photo="hero-carikos" data-scene="kamar" data-seed="33" data-w="1800" data-h="900" alt="Ilustrasi sementara kamar kos CozyKos">
+    <div class="hero-body">
+      <p class="eyebrow on-img">Kos di Kota Malang</p>
+      <h1>Cari kos?<br>Ya CozyKos.</h1>
+      <p class="lead">Kamar yang dicek sebelum kamu masuk, dan tim yang menangani kalau ada masalah setelahnya.</p>
+      <div class="btn-row">
+        <button class="btn btn-light" type="button" data-scroll="cari">Cari kamar</button>
+        <button class="btn btn-ghost" style="color:var(--on-image);border-color:rgba(255,255,255,.45)" type="button" data-scroll="waitlist">Gabung waiting list</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="cari" style="margin-top:24px">
+    <div class="card filters">
+      <div class="frow">
+        <div class="field"><label for="fKampus">Kampus terdekat</label><select id="fKampus"><option value="semua">Semua kampus</option></select></div>
+        <div class="field"><label for="fTipe">Tipe kamar</label><select id="fTipe"><option value="semua">Semua tipe</option><option>Standar</option><option>Deluxe</option><option>Suite</option></select></div>
+        <div class="field"><label for="fHarga">Harga maksimal per bulan</label><div class="range-box"><input type="range" id="fHarga" min="1.2" max="2.6" step="0.1" value="2.6"><output id="fHargaOut" for="fHarga"></output></div></div>
+        <div class="field"><span class="lab">Ketersediaan</span><label class="toggle" for="fAda"><input type="checkbox" id="fAda">Hanya yang ada kamar kosong</label></div>
+      </div>
+      <div class="fbar"><span class="mono" id="rCount"></span><button class="reset" type="button" id="fReset">Reset filter <span class="ms" aria-hidden="true">close</span></button></div>
+    </div>
+    <div class="rgrid" id="roomList"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Lokasi</p><h2>Lihat <span class="accent">per kawasan</span></h2></div>
+      <p>Setiap kawasan punya halaman sendiri: tipe kamar, kampus terdekat, layanan di kawasan, dan petanya.</p>
+    </div>
+    <div class="pgrid" id="lokasiGrid"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Hidup di CozyKos</p><h2>Yang kamu dapat <span class="accent">selain kamar</span></h2></div>
+      <p>Layanan di kawasan yang membuat urusan harian lebih ringan, sehingga kamu bisa fokus kuliah atau kerja.</p>
+    </div>
+    <div class="ecards" id="hidupCards"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Kalau ada masalah</p><h2>Ada yang <span class="accent">menangani.</span></h2></div>
+      <p>Setiap keluhan tercatat, jadi tidak ada yang hilang di obrolan grup.</p>
+    </div>
+    <div class="steps">
+      <div class="card stepc"><span class="n">01</span><h4>Lapor di MyCozyKos</h4><p>Pilih jenis masalah, tambahkan foto, kirim.</p></div>
+      <div class="card stepc"><span class="n">02</span><h4>Tim menerima</h4><p>Laporan masuk ke Management Estate dan diberi petugas.</p></div>
+      <div class="card stepc"><span class="n">03</span><h4>Ditangani</h4><p>Teknisi atau housekeeping datang ke kamarmu.</p></div>
+      <div class="card stepc hi"><span class="n">04</span><h4>Kamu dapat kabar</h4><p>Status laporan berubah jadi selesai, dan kamu bisa memberi penilaian.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">CozyKos Standard</p><h2>Yang kami cek <span class="accent">di setiap kawasan</span></h2></div>
+      <p>Standar ini berlaku di semua lokasi CozyKos, dari hari pertama kamu masuk sampai kamu pindah.</p>
+    </div>
+    <div class="std" id="stdFull"></div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><div><p class="eyebrow">Cara booking</p><h2>Empat langkah <span class="accent">sampai pegang kunci</span></h2></div></div>
+    <div class="steps">
+      <div class="card stepc"><span class="n">01</span><h4>Pilih lokasi dan tipe</h4><p>Gunakan filter di atas, lalu tekan Cek kamar.</p></div>
+      <div class="card stepc"><span class="n">02</span><h4>Survei atau tur video</h4><p>Datang langsung, atau minta tur video lewat WhatsApp.</p></div>
+      <div class="card stepc"><span class="n">03</span><h4>Booking</h4><p>Isi data diri dan bayar tanda jadi untuk mengunci kamar.</p></div>
+      <div class="card stepc hi"><span class="n">04</span><h4>Check-in</h4><p>Kamar sudah dicek, linen baru, dan akun MyCozyKos aktif.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head"><div><p class="eyebrow">FAQ penyewa</p><h2>Pertanyaan <span class="accent">calon penghuni</span></h2></div></div>
+    <div class="faq">
+      <details><summary>Apakah kamar bisa disewa bulanan? <span class="ms" aria-hidden="true">expand_more</span></summary><p>[Diisi tim: pilihan periode sewa, misalnya bulanan, per semester, atau tahunan.]</p></details>
+      <details><summary>Apa yang terjadi kalau semua kamar penuh? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Kamu bisa masuk waiting list kawasan yang kamu pilih. Begitu ada kamar kosong, tim menghubungi urutan teratas lebih dulu.</p></details>
+      <details><summary>Bagaimana cara melapor kalau ada kerusakan? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Lewat MyCozyKos. Laporanmu tercatat, diberi petugas, dan kamu dapat kabar saat sudah selesai ditangani.</p></details>
+      <details><summary>Apakah ada antar-jemput ke kampus? <span class="ms" aria-hidden="true">expand_more</span></summary><p>Ada CozyShuttle di kawasan tertentu. [Diisi tim: rute dan jadwal.]</p></details>
+    </div>
+  </section>
+
+  <section class="block" id="waitlist">
+    <div class="card form-card">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p class="eyebrow">Waiting list</p>
+        <h2>Kamar incaranmu <span class="accent">sedang penuh?</span></h2>
+        <p class="muted">Masuk waiting list. Begitu ada kamar kosong di kawasan pilihanmu, tim kami menghubungimu lebih dulu.</p>
+      </div>
+      <form id="formWl" novalidate>
+        <div class="fgrid">
+          <div class="field"><label for="wNama">Nama lengkap</label><input type="text" id="wNama" autocomplete="name" placeholder="Nadia Ayu"><span class="err" data-for="wNama"></span></div>
+          <div class="field"><label for="wWa">Nomor WhatsApp</label><input type="tel" id="wWa" autocomplete="tel" placeholder="0812 3456 7890"><span class="err" data-for="wWa"></span></div>
+          <div class="field"><label for="wLokasi">Kawasan pilihan</label><select id="wLokasi"></select></div>
+          <div class="field"><label for="wTipe">Tipe kamar</label><select id="wTipe"><option>Standar</option><option>Deluxe</option><option>Suite</option><option>Yang mana saja</option></select></div>
+          <div class="field"><label for="wKapan">Rencana masuk</label><select id="wKapan"><option>Secepatnya</option><option>Bulan depan</option><option>Awal semester berikutnya</option></select></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Masuk waiting list</button></div>
+        <div id="wDone" hidden></div>
+      </form>
+    </div>
+  </section>
+</section>
+
+<!-- ================= LOKASI (detail) ================= -->
+<section class="page" data-page="lokasi" hidden><div id="lokasiView"></div></section>
+
+<!-- ================= EKOSISTEM ================= -->
+<section class="page" data-page="ekosistem" hidden>
+  <div class="hero hero-sm">
+    <img class="ill" data-photo="hero-ekosistem" data-scene="cafe" data-seed="5" data-w="1800" data-h="900" alt="Ilustrasi sementara CozyCoff di kawasan CozyKos">
+    <div class="hero-body">
+      <p class="eyebrow on-img">Ekosistem CozyKos</p>
+      <h1>Satu kos.<br>Satu sistem.</h1>
+      <p class="lead">Setiap lini di bawah ini punya satu tugas yang sama: membuat kos tetap hidup, terkelola, dan dicari setelah bangunannya selesai.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="layers">
+      <div class="card layer"><p class="eyebrow">Yang kami bangun</p><h3>Rumah kos</h3><p class="muted">Bangunan yang baik adalah syarat minimum, bukan pembeda.</p></div>
+      <div class="card layer"><p class="eyebrow">Yang membuatnya berbeda</p><h3>Sistem dan ekosistem</h3><p class="muted">Tim, aplikasi, dan layanan yang menjalankan kos setiap hari.</p></div>
+      <div class="card layer hi"><p class="eyebrow">Kenapa itu penting</p><h3>Kos tetap hidup, terkelola, dan dicari setelah bangunannya selesai.</h3></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <div><p class="eyebrow">Bukan cuma</p><h2>Delapan lini, <span class="accent">satu hasil</span></h2></div>
+      <p>Setiap lini kami jelaskan dari dua sisi: apa artinya untuk penghuni, dan apa artinya untuk investor.</p>
+    </div>
+    <div class="ecards" id="ecoCards"></div>
+  </section>
+
+  <section class="block">
+    <div class="band" style="min-height:380px">
+      <img class="ill" data-photo="band-ekosistem" data-scene="shuttle" data-seed="9" data-w="1800" data-h="800" alt="Ilustrasi sementara CozyShuttle">
+      <div class="hero-body">
+        <p class="eyebrow on-img">Seri konten · Di Balik CozyKos</p>
+        <h2>Sistem yang tidak terlihat, <br>tapi terasa setiap hari.</h2>
+        <div class="btn-row"><a class="btn btn-light" href="#wawasan">Baca seri Di Balik CozyKos</a></div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ================= WAWASAN ================= -->
+<section class="page" data-page="wawasan" hidden>
+  <div class="block" style="margin-top:24px">
+    <div class="block-head">
+      <div><p class="eyebrow">Wawasan</p><h1 style="font-size:clamp(2.2rem,4.6vw,3.6rem)">Belajar sebelum <span class="accent">memutuskan</span></h1></div>
+      <p>Artikel dari seri konten CozyKos. Ditulis untuk membantu Anda menilai investasi kos dan memilih tempat tinggal, di mana pun Anda akhirnya memilih.</p>
+    </div>
+    <div class="chips" id="artChips" role="group" aria-label="Saring seri"></div>
+  </div>
+  <div id="reader" style="margin-top:20px" hidden></div>
+  <div class="agrid" id="artList" style="margin-top:20px"></div>
+</section>
+
+<!-- ================= KONTAK ================= -->
+<section class="page" data-page="kontak" hidden>
+  <div class="block" style="margin-top:24px">
+    <div class="block-head">
+      <div><p class="eyebrow">Kontak</p><h1 style="font-size:clamp(2.2rem,4.6vw,3.6rem)">Hubungi <span class="accent">CozyKos</span></h1></div>
+      <p>Pilih tim yang sesuai, supaya pertanyaan Anda langsung sampai ke orang yang tepat.</p>
+    </div>
+    <div class="contacts">
+      <div class="card ccard"><span class="ms" style="color:var(--accent);font-size:28px" aria-hidden="true">apartment</span><h3>Tim investasi</h3><p class="muted">Untuk pertanyaan unit, survei proyek, dan data okupansi.</p><button class="btn btn-primary" type="button" data-wa="investasi"><span class="ms" aria-hidden="true">chat</span>WhatsApp tim investasi</button><span class="mono" data-wa-num="investasi"></span></div>
+      <div class="card ccard"><span class="ms" style="color:var(--accent);font-size:28px" aria-hidden="true">bed</span><h3>Tim pemasaran kamar</h3><p class="muted">Untuk cek kamar, booking, dan waiting list.</p><button class="btn btn-primary" type="button" data-wa="penyewa"><span class="ms" aria-hidden="true">chat</span>WhatsApp tim kamar</button><span class="mono" data-wa-num="penyewa"></span></div>
+      <div class="card ccard"><span class="ms" style="color:var(--accent);font-size:28px" aria-hidden="true">location_on</span><h3>Kantor pusat PrimaLand</h3><p class="muted">Jl. Akordion Utara, Ruko Kav. 1<br>Perumahan De Prima Tunggul Wulung<br>Kota Malang, Jawa Timur</p>
+        <div class="copy-row"><span><span class="mono">Call center</span><br><b id="ccNum">081 333 76 3333</b></span><button class="btn btn-ghost btn-sm" type="button" data-copy="081333763333" data-copy-target="ccNum"><span class="ms" aria-hidden="true">content_copy</span>Salin</button></div>
+        <div class="btn-row"><a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=Ruko+Kav.+1+Perumahan+De+Prima+Tunggulwulung+Jl.+Akordion+Utara+Malang" target="_blank" rel="noopener">Buka di Google Maps <span class="ms" aria-hidden="true">north_east</span></a><a class="btn btn-ghost btn-sm" href="https://www.primaland.id" target="_blank" rel="noopener">primaland.id <span class="ms" aria-hidden="true">north_east</span></a></div></div>
+    </div>
+  </div>
+  <section class="block">
+    <div class="block-head"><div><p class="eyebrow">Instagram</p><h2>Ikuti <span class="accent">setiap kawasan</span></h2></div><p>Setiap kawasan punya akun sendiri untuk kabar penghuni, unit, dan kegiatan.</p></div>
+    <div class="ig-list" id="igList"></div>
+  </section>
+</section>
+</main>
+
+<footer class="card">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#beranda"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg></span>CozyKos</a>
+      <p class="foot-tag">Rumah kos? <span class="accent">Ya CozyKos.</span></p>
+      <p class="muted" style="font-size:.92rem;max-width:40ch">Rumah kos dengan ekosistem dan sistem yang benar-benar berjalan, di Kota Malang.</p>
+    </div>
+    <div><h4>Investor</h4><ul><li><a href="#investasi">Investasi</a></li><li><a href="#investasi" data-goto="proof">Cozy Proof</a></li><li><a href="#investasi" data-goto="unit">Unit tersedia</a></li><li><a href="#investasi" data-goto="survei">Jadwalkan survei</a></li></ul></div>
+    <div><h4>Penyewa</h4><ul><li><a href="#cari-kos">Cari kos</a></li><li><a href="#cari-kos" data-goto="waitlist">Waiting list</a></li><li><a href="#ekosistem">Hidup di CozyKos</a></li></ul></div>
+    <div><h4>Perusahaan</h4><ul><li><a href="#profil">Profil perusahaan</a></li><li><a href="#wawasan">Wawasan</a></li><li><a href="#kontak">Kontak</a></li><li><a href="https://www.instagram.com/cozykos.id/" target="_blank" rel="noopener">@cozykos.id</a></li><li><a href="https://www.primaland.id" target="_blank" rel="noopener">primaland.id</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 CozyKos · Lini rumah kos dari PrimaLand</span><span>Juga dari PrimaLand: Hirai Hills, Kota Batu</span></div>
+</footer>
+
+<div class="wa">
+  <div class="wa-panel" id="waPanel" hidden>
+    <p>Mau bicara dengan tim yang mana?</p>
+    <button type="button" data-wa="investasi"><b>Tim investasi</b><span>Unit, survei proyek, data okupansi</span></button>
+    <button type="button" data-wa="penyewa"><b>Tim pemasaran kamar</b><span>Cek kamar, booking, waiting list</span></button>
+  </div>
+  <button class="wa-fab" id="waFab" type="button" aria-expanded="false" aria-controls="waPanel"><span class="ms" aria-hidden="true">chat</span>Chat WhatsApp</button>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+/* =========================================================
+   PENGATURAN YANG BISA DIUBAH TIM
+   1) CONTACT: isi nomor WhatsApp (format 62xxxxxxxxxx).
+   2) PHOTOS: ganti ilustrasi dengan foto asli, contoh:
+      'hero-beranda': 'foto/kawasan-sigura-gura.jpg'
+   3) PROJECTS: data proyek, kamar, okupansi (masih contoh).
+   ========================================================= */
+const CONTACT = { investasi: '', penyewa: '' };
+/* Company profile: setelah website dihosting, taruh file PDF di samping halaman ini lalu ubah COMPRO_READY menjadi true. */
+const COMPRO_PDF = 'company-profile-primaland.pdf';
+const COMPRO_READY = false;
+/* Slot gambar -> nama file di folder foto/ (versi besar: nama.jpg, versi kecil: nama-sm.jpg).
+   Slot yang tidak ada di sini memakai ilustrasi sementara. */
+const PHOTOS = {
+  'hero-beranda':'kawasan-brawijaya', 'pintu-investor':'suhat-eksterior-10', 'pintu-penyewa':'harmoni-bedroom',
+  'band-beranda':'harmoni-aerial', 'hero-investasi':'brawijaya-working-space', 'hero-carikos':'harmoni-kamar',
+  'hero-ekosistem':'brawijaya-working-space-2', 'band-ekosistem':'harmoni-komunal', 'hero-tentang':'harmoni-eksterior',
+  'proyek-siguragura':'siguragura-parkir', 'proyek-brawijaya':'brawijaya-kapling-pojok',
+  'proyek-harmoni':'harmoni-eksterior', 'proyek-sukarnohatta':'suhat-eksterior-8', 'proyek-maahyra':'maahyra-menyusul', 'hirai-hills':'hirai-menyusul',
+  'kamar-siguragura-standar':'harmoni-kamar', 'kamar-siguragura-deluxe':'suhat-bedroom-a',
+  'kamar-brawijaya-standar':'suhat-bedroom-b', 'kamar-brawijaya-deluxe':'harmoni-bedroom', 'kamar-brawijaya-suite':'suhat-bedroom-a',
+  'kamar-maahyra-standar':'suhat-bedroom-b', 'kamar-maahyra-deluxe':'harmoni-bedroom'
+};
+const PHOTO_ALT = {
+  'kawasan-brawijaya':'Render kawasan Brawijaya CozyKos dengan papan nama CozyKos',
+  'brawijaya-kapling-pojok':'Render bangunan Brawijaya CozyKos di kapling pojok',
+  'brawijaya-working-space':'Render area working space dan bangunan Brawijaya CozyKos',
+  'brawijaya-working-space-2':'Render penghuni bersantai di working space Brawijaya CozyKos',
+  'harmoni-aerial':'Render udara kawasan Harmoni CozyKos saat senja dengan latar pegunungan',
+  'harmoni-eksterior':'Render deretan rumah kos Harmoni CozyKos',
+  'harmoni-kamar':'Render kamar kos Harmoni CozyKos dengan meja belajar',
+  'harmoni-bedroom':'Render kamar tidur Harmoni CozyKos',
+  'harmoni-komunal':'Render ruang makan bersama Harmoni CozyKos',
+  'harmoni-koridor':'Render koridor Harmoni CozyKos',
+  'suhat-eksterior-10':'Render fasad rumah kos 10 kamar Sukarno Hatta CozyKos',
+  'suhat-eksterior-8':'Render fasad rumah kos 8 kamar Sukarno Hatta CozyKos',
+  'suhat-bedroom-a':'Render kamar tipe A Sukarno Hatta CozyKos',
+  'suhat-bedroom-b':'Render kamar tipe B Sukarno Hatta CozyKos',
+  'suhat-pantry':'Render pantry Sukarno Hatta CozyKos',
+  'suhat-interior':'Render interior pantry dan tangga Sukarno Hatta CozyKos',
+  'siguragura-parkir':'Render area parkir motor Sigura-gura CozyKos',
+  'maahyra-menyusul':'Foto Maahyra CozyKos menyusul',
+  'hirai-menyusul':'Foto Hirai Hills menyusul'
+};
+const GALLERY = {
+  siguragura:['siguragura-parkir'],
+  brawijaya:['kawasan-brawijaya','brawijaya-kapling-pojok','brawijaya-working-space','brawijaya-working-space-2'],
+  maahyra:[],
+  harmoni:['harmoni-eksterior','harmoni-aerial','harmoni-bedroom','harmoni-kamar','harmoni-komunal','harmoni-koridor'],
+  sukarnohatta:['suhat-eksterior-10','suhat-eksterior-8','suhat-bedroom-a','suhat-bedroom-b','suhat-pantry','suhat-interior']
+};
+const photoSrc = (name, w) => 'foto/' + name + (w > 1200 ? '' : '-sm') + '.jpg';
+
+const MONTHS = ['Okt 25','Nov 25','Des 25','Jan 26','Feb 26','Mar 26','Apr 26','Mei 26','Jun 26','Jul 26','Agu 26','Sep 26'];
+
+const PROJECTS = [
+  { id:'siguragura', name:'Sigura-gura CozyKos', short:'Sigura-gura', area:'Lowokwaru, Kota Malang', ig:'siguraguracozykos', seed:3,
+    status:['operasi'], kampus:['ITN Malang','Universitas Brawijaya'],
+    desc:'Kawasan yang sudah beroperasi penuh. Data okupansinya menjadi rujukan utama Cozy Proof.',
+    kamar:32, occ:[96,98,100,100,100,100,97,100,100,100,100,100], wl:41,
+    rooms:[{tipe:'Standar',harga:1.45,sisa:0,wl:14,luas:'3 x 4 m'},{tipe:'Deluxe',harga:1.85,sisa:2,wl:0,luas:'3,5 x 4 m'}],
+    services:['MyCozyKos','Management Estate','CozyLaundry','Security'] },
+  { id:'brawijaya', name:'Brawijaya CozyKos', short:'Brawijaya', area:'Lowokwaru, Kota Malang', ig:'brawijayacozykos', seed:14,
+    status:['operasi'], kampus:['Universitas Brawijaya','UIN Malang'],
+    desc:'Kawasan dekat kampus dengan CozyCoff sebagai ruang bersama penghuni.',
+    kamar:28, occ:[92,95,97,100,100,98,100,100,100,100,100,100], wl:33,
+    rooms:[{tipe:'Standar',harga:1.5,sisa:3,wl:0,luas:'3 x 4 m'},{tipe:'Deluxe',harga:1.95,sisa:0,wl:9,luas:'3,5 x 4 m'},{tipe:'Suite',harga:2.4,sisa:1,wl:0,luas:'4 x 5 m'}],
+    services:['MyCozyKos','Management Estate','CozyCoff','CozyShuttle'] },
+  { id:'maahyra', name:'Maahyra CozyKos', short:'Maahyra', area:'Kota Malang', ig:'maahyracozykos', seed:22,
+    status:['operasi','investor'], kampus:['Universitas Negeri Malang','Universitas Brawijaya'],
+    desc:'Sudah beroperasi, dan beberapa unit masih dibuka untuk investor.',
+    kamar:24, occ:[78,84,90,94,97,100,100,100,98,100,100,100], wl:24,
+    rooms:[{tipe:'Standar',harga:1.4,sisa:1,wl:0,luas:'3 x 4 m'},{tipe:'Deluxe',harga:1.8,sisa:2,wl:0,luas:'3,5 x 4 m'}],
+    units:[{tipe:'Tipe A',kamar:10,harga:'Rp 1,25 M'},{tipe:'Tipe B',kamar:14,harga:'Rp 1,65 M'}], sisaUnit:2, serah:'Siap dikelola', pra:false,
+    services:['MyCozyKos','Management Estate','CozyMart','CozyLaundry'] },
+  { id:'harmoni', name:'Harmoni CozyKos', short:'Harmoni', area:'Kota Malang', ig:'harmonicozykos', seed:35,
+    status:['investor'], kampus:['Universitas Muhammadiyah Malang'],
+    desc:'Dibuka untuk investor. Pembangunan berjalan, dan kawasan dikelola Management Estate setelah serah terima.',
+    kamar:0, occ:null, wl:20, rooms:[],
+    units:[{tipe:'Tipe A',kamar:12,harga:'Rp 1,4 M'},{tipe:'Tipe B',kamar:16,harga:'Rp 1,85 M'}], sisaUnit:6, serah:'Kuartal III 2027', pra:false,
+    services:['MyCozyKos','Management Estate','CozyCoff','Security'] },
+  { id:'sukarnohatta', name:'Sukarno Hatta CozyKos', short:'Sukarno Hatta', area:'Lowokwaru, Kota Malang', ig:'sukarnohattacozykos', seed:52,
+    status:['investor'], kampus:['Politeknik Negeri Malang','Universitas Brawijaya'],
+    desc:'Pra-peluncuran. Daftarkan minat Anda untuk mendapat info harga dan unit lebih dulu.',
+    kamar:0, occ:null, wl:0, rooms:[],
+    units:[{tipe:'Tipe A',kamar:12,harga:'Diumumkan saat peluncuran'},{tipe:'Tipe B',kamar:16,harga:'Diumumkan saat peluncuran'}], sisaUnit:null, serah:'Diumumkan saat peluncuran', pra:true,
+    services:['MyCozyKos','Management Estate','CozyShuttle'] }
+];
+
+const ECO = [
+  { id:'mycozykos', name:'MyCozyKos', icon:'smartphone', not:'MyCozyKos bukan cuma aplikasi.',
+    desc:'Satu tempat untuk lapor keluhan, membayar sewa, dan melihat laporan aset. Semua tercatat, jadi tidak ada yang tercecer.',
+    penghuni:'Lapor masalah dan pantau penanganannya dari HP.', investor:'Pantau okupansi dan laporan aset tanpa harus datang ke lokasi.' },
+  { id:'estate', name:'Management Estate', icon:'groups', not:'Management Estate bukan cuma penjaga kos.',
+    desc:'Tim yang menjalankan kawasan setiap hari: penghuni, kebersihan, keamanan, perawatan, dan laporan ke investor.',
+    penghuni:'Ada orang yang bertanggung jawab saat ada masalah.', investor:'Aset dijalankan tim yang sudah bekerja, bukan yang baru akan dibentuk.' },
+  { id:'cozycoff', name:'CozyCoff', icon:'coffee', not:'CozyCoff bukan cuma coffee shop.',
+    desc:'Ruang bertemu dan belajar penghuni di dalam kawasan. Kawasan yang hidup membuat penghuni betah lebih lama.',
+    penghuni:'Tempat kerja kelompok dan nongkrong tanpa keluar kawasan.', investor:'Penghuni betah, okupansi lebih terjaga.' },
+  { id:'shuttle', name:'CozyShuttle', icon:'directions_bus', not:'CozyShuttle bukan cuma mobil antar-jemput.',
+    desc:'Akses rutin ke kampus yang menjadi alasan penghuni memilih dan bertahan di kawasan.',
+    penghuni:'Berangkat kuliah tanpa memikirkan parkir dan macet.', investor:'Nilai lebih yang sulit ditiru kos di sekitarnya.' },
+  { id:'laundry', name:'CozyLaundry', icon:'local_laundry_service', not:'CozyLaundry bukan cuma tempat cuci.',
+    desc:'Urusan pakaian selesai di kawasan, dengan jadwal dan harga yang jelas.',
+    penghuni:'Waktu lebih banyak untuk kuliah dan istirahat.', investor:'Layanan yang membuat penghuni memperpanjang sewa.' },
+  { id:'mart', name:'CozyMart', icon:'storefront', not:'CozyMart bukan cuma warung.',
+    desc:'Kebutuhan harian tersedia di dalam kawasan.',
+    penghuni:'Belanja kebutuhan harian tanpa jauh-jauh.', investor:'Kawasan lebih mandiri dan menarik bagi calon penghuni.' },
+  { id:'security', name:'Security', icon:'shield', not:'Security bukan cuma pos jaga.',
+    desc:'Penjagaan dan akses kawasan yang berjalan dengan prosedur yang sama di setiap lokasi.',
+    penghuni:'Rasa aman untuk penghuni dan orang tua mereka.', investor:'Aset terlindungi dan reputasi kawasan terjaga.' },
+  { id:'maintenance', name:'Maintenance', icon:'build', not:'Maintenance bukan menunggu rusak.',
+    desc:'Perawatan terjadwal dan perbaikan yang tercatat, supaya kualitas bangunan tetap terjaga bertahun-tahun.',
+    penghuni:'Fasilitas berfungsi saat dibutuhkan.', investor:'Nilai aset tetap terjaga setelah bertahun-tahun dihuni.' }
+];
+
+const STANDARD = [
+  { n:'#01', t:'Kamar', d:'Setiap kamar dicek sebelum penghuni masuk.', items:['Linen baru','Kamar dibersihkan','Fasilitas diuji berfungsi'] },
+  { n:'#02', t:'Kebersihan', d:'Area bersama dibersihkan dengan jadwal tetap.', items:['Jadwal housekeeping','Area komunal','Pengelolaan sampah'] },
+  { n:'#03', t:'Security', d:'Keamanan kawasan berjalan dengan prosedur yang sama.', items:['Penjagaan kawasan','Akses penghuni','Catatan tamu'] },
+  { n:'#04', t:'Maintenance', d:'Perawatan terjadwal, bukan menunggu rusak.', items:['Pengecekan berkala','Perbaikan tercatat','Waktu tanggap jelas'] },
+  { n:'#05', t:'Tenant experience', d:'Keluhan diterima, ditangani, dan dikabari.', items:['Laporan lewat MyCozyKos','Status penanganan','Penilaian penghuni'] }
+];
+
+const CEK = [
+  { t:'Demand nyata', q:'Tanyakan data waiting list atau okupansi, bukan hasil survei pasar.', cz:'Waiting list setiap kawasan kami tampilkan di Cozy Proof.' },
+  { t:'Sistem operasional', q:'Tanyakan bagaimana keluhan penghuni dicatat dan siapa yang memastikan ditangani.', cz:'Setiap laporan tercatat di MyCozyKos dan ditangani Management Estate.' },
+  { t:'Manajemen profesional', q:'Pastikan tim pengelolanya sudah bekerja sekarang, bukan baru akan dibentuk setelah proyek terjual.', cz:'Management Estate sudah menjalankan tiga kawasan kami.' },
+  { t:'Monitoring investor', q:'Tanyakan bagaimana Anda bisa melihat kondisi aset tanpa harus datang ke lokasi.', cz:'Investor memantau okupansi dan laporan lewat MyCozyKos.' },
+  { t:'Okupansi terbukti', q:'Minta data okupansi proyek sebelumnya, lengkap dengan periode dan sumbernya.', cz:'Data okupansi bulanan setiap proyek ada di halaman ini.' }
+];
+
+const ARTICLES = [
+  { id:'lima-hal', seri:'Cek Sebelum Investasi', t:'5 hal yang harus ada di investasi kos', menit:4,
+    ex:'Jumlah kamar dan harga penting, tapi tidak memberi tahu apakah kos itu tetap terisi lima tahun lagi.',
+    body:[
+      ['p','Sebelum membeli rumah kos, kebanyakan orang bertanya jumlah kamar dan harga. Dua hal itu penting, tapi tidak memberi tahu apakah kos itu akan tetap terisi lima tahun lagi. Lima pertanyaan berikut membantu Anda menilai developer mana pun, termasuk kami.'],
+      ['h','1. Demand nyata'],['p','Minta data waiting list atau okupansi proyek yang sudah berjalan. Hasil survei pasar menunjukkan potensi, sedangkan waiting list menunjukkan orang yang benar-benar menunggu.'],
+      ['h','2. Sistem operasional'],['p','Tanyakan bagaimana keluhan penghuni dicatat dan siapa yang memastikan keluhan itu selesai. Kos yang bagus bisa cepat turun kualitasnya kalau tidak ada yang mengurus.'],
+      ['h','3. Manajemen profesional'],['p','Pastikan tim pengelolanya sudah bekerja sekarang. Tim yang baru akan dibentuk setelah proyek terjual adalah janji, belum bukti.'],
+      ['h','4. Monitoring investor'],['p','Anda perlu bisa melihat okupansi dan laporan aset tanpa harus datang ke lokasi setiap bulan.'],
+      ['h','5. Okupansi terbukti'],['p','Minta data okupansi proyek sebelumnya, lengkap dengan periode dan sumbernya. Angka tanpa periode sulit diperiksa.'],
+      ['p','Bangunan yang bagus tetap penting. Tapi sistem yang berjalan setelah bangunannya selesai jauh lebih menentukan nilai aset Anda.']
+    ]},
+  { id:'sebelum-masuk', seri:'Di Balik CozyKos', t:'Yang terjadi sebelum penghuni masuk kamar', menit:3,
+    ex:'Room checking, linen, cleaning, dan uji fasilitas. Pekerjaan yang jarang terlihat, tapi selalu terasa.',
+    body:[['p','Sebelum kunci diserahkan, tim kami mengecek kamar dengan daftar yang sama di setiap kawasan: linen diganti, kamar dibersihkan, dan setiap fasilitas diuji berfungsi.'],['p','Hasil pengecekan dicatat. Kalau ada yang belum sesuai standar, kamar belum diserahkan.']]},
+  { id:'garis-finis', seri:'Setelah Bangunannya Jadi', t:'Serah terima bukan garis finis', menit:3,
+    ex:'Developer lain berbicara sampai serah terima. Kami mulai bekerja justru setelahnya.',
+    body:[['p','Banyak cerita properti berhenti di serah terima. Padahal bagi investor kos, masa terpenting adalah tahun-tahun setelahnya: siapa yang mengisi kamar, merawat bangunan, dan menjaga penghuni tetap betah.'],['p','Di CozyKos, setelah serah terima kawasan langsung dijalankan Management Estate dan dipantau lewat MyCozyKos.']]},
+  { id:'sudah', seri:'Sudah. Bukan Akan.', t:'Kenapa kami lebih sering bilang sudah', menit:2,
+    ex:'Kata akan mudah diucapkan. Yang lebih sulit adalah menunjukkan yang sudah berjalan.',
+    body:[['p','Developer bisa bilang pengelolaan akan disiapkan. Kami lebih suka menunjukkan Management Estate yang sudah menjalankan proyek kami.'],['p','Aplikasi bisa dijanjikan. MyCozyKos sudah dipakai penghuni dan investor setiap hari.']]},
+  { id:'security', seri:'CozyKos Standard', t:'#03 Security: cara keamanan kawasan dijalankan', menit:3,
+    ex:'Keamanan bukan soal pos jaga, tapi prosedur yang sama di setiap lokasi.',
+    body:[['p','Standar keamanan kami mencakup penjagaan kawasan, akses penghuni, dan pencatatan tamu. Prosedurnya sama di setiap kawasan, jadi kualitasnya tidak bergantung pada satu orang.']]},
+  { id:'proof-sep', seri:'Cozy Proof', t:'Okupansi September 2026 di setiap proyek', menit:2,
+    ex:'Laporan bulanan okupansi dan waiting list dari setiap kawasan yang sudah beroperasi.',
+    body:[['p','Setiap bulan kami merangkum okupansi dan waiting list dari setiap kawasan yang beroperasi. Data lengkapnya bisa dilihat di bagian Cozy Proof pada halaman investasi.'],['p','Angka di draf ini masih contoh.']]}
+];
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+const fmtJt = v => 'Rp ' + v.toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:2}) + ' jt';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const proj = id => PROJECTS.find(p => p.id === id);
+const lastOcc = p => p.occ ? p.occ[p.occ.length-1] : null;
+const ecoIcon = name => (ECO.find(e => e.name === name) || {}).icon || 'check';
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 4200);
+}
+function openWa(team, text){
+  const num = CONTACT[team];
+  if(!num){ toast('Nomor WhatsApp ' + (team==='investasi'?'tim investasi':'tim pemasaran kamar') + ' belum diisi. Ini masih draf.'); return; }
+  const a = document.createElement('a');
+  a.href = 'https://wa.me/' + num + (text ? '?text=' + encodeURIComponent(text) : '');
+  a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- ilustrasi sementara (diganti foto asli lewat PHOTOS) ---------- */
+const ILL = new Map();
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const lerp = (a,b,t) => a+(b-a)*t;
+function rrect(g,x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+function drawSky(g,w,h,horizon,mood,R){
+  const gr = g.createLinearGradient(0,0,0,horizon);
+  if(mood==='dusk'){ gr.addColorStop(0,'#1F3D6B'); gr.addColorStop(.6,'#7389B6'); gr.addColorStop(1,'#F1C6A0'); }
+  else { gr.addColorStop(0,'#94BEEA'); gr.addColorStop(1,'#EAF3FC'); }
+  g.fillStyle = gr; g.fillRect(0,0,w,horizon+2);
+  g.fillStyle = mood==='dusk' ? 'rgba(255,214,170,.85)' : 'rgba(255,255,255,.8)';
+  g.beginPath(); g.arc(w*lerp(.62,.86,R()), horizon*.38, Math.min(w,h)*.05, 0, Math.PI*2); g.fill();
+  for(let i=0;i<4;i++){
+    const cx=R()*w, cy=horizon*lerp(.12,.5,R()), s=w*lerp(.035,.07,R());
+    g.fillStyle = mood==='dusk' ? 'rgba(255,230,210,.22)' : 'rgba(255,255,255,.75)';
+    g.beginPath(); g.ellipse(cx,cy,s*1.6,s*.45,0,0,Math.PI*2); g.ellipse(cx+s*.6,cy-s*.25,s*.9,s*.45,0,0,Math.PI*2); g.ellipse(cx-s*.7,cy-s*.1,s*.8,s*.38,0,0,Math.PI*2); g.fill();
+  }
+}
+function drawMountains(g,w,horizon,R,color,amp,base){
+  g.fillStyle=color; g.beginPath(); g.moveTo(0,horizon+2);
+  let x=-40, prev=[x, base-R()*amp]; g.lineTo(prev[0],prev[1]);
+  while(x < w+60){ x += w*lerp(.09,.2,R()); const y = base - R()*amp; g.quadraticCurveTo(prev[0]+(x-prev[0])/2, Math.min(prev[1],y)-amp*.35, x, y); prev=[x,y]; }
+  g.lineTo(w+60,horizon+2); g.closePath(); g.fill();
+}
+function drawTree(g,x,base,s,R,mood){
+  g.fillStyle='#7A5F48'; g.fillRect(x-s*.05,base-s*.85,s*.1,s*.85);
+  const cols = mood==='dusk' ? ['#3E6658','#4A7565','#56836F'] : ['#6EA282','#7DB391','#8DC39F'];
+  for(let i=0;i<5;i++){ g.fillStyle=cols[i%3]; g.beginPath(); g.arc(x+lerp(-.32,.32,R())*s, base-s*lerp(.95,1.35,R()), s*lerp(.28,.42,R()),0,Math.PI*2); g.fill(); }
+}
+function drawBuilding(g,x,base,bw,floors,fh,R,mood,sign){
+  const H=floors*fh, top=base-H, d=bw*.09, dusk=mood==='dusk';
+  g.fillStyle='rgba(20,40,70,.10)'; g.fillRect(x-6,base,bw+d+14,fh*.12);
+  g.fillStyle=dusk?'#B4BFCF':'#D2DBE6'; g.beginPath(); g.moveTo(x+bw,top); g.lineTo(x+bw+d,top-d*.5); g.lineTo(x+bw+d,base-d*.5); g.lineTo(x+bw,base); g.closePath(); g.fill();
+  g.fillStyle=dusk?'#E1E6ED':'#F8FAFC'; g.fillRect(x,top,bw,H);
+  const rs=fh*.13, ov=fh*.12;
+  g.fillStyle='#22344E'; g.fillRect(x-ov,top-rs,bw+ov*2,rs);
+  g.fillStyle='#31476A'; g.beginPath(); g.moveTo(x+bw+ov,top-rs); g.lineTo(x+bw+ov+d,top-rs-d*.5); g.lineTo(x+bw+ov+d,top-d*.5); g.lineTo(x+bw+ov,top); g.closePath(); g.fill();
+  const bays=Math.max(2,Math.round(bw/(fh*1.05))), bayW=bw/bays, door=Math.floor(bays/2);
+  for(let f=0; f<floors; f++){
+    const y0 = base-(f+1)*fh;
+    g.fillStyle='#DCE3EC'; g.fillRect(x,y0,bw,Math.max(2,fh*.04));
+    for(let b=0;b<bays;b++){
+      const wx=x+b*bayW+bayW*.16, ww=bayW*.68, wy=y0+fh*.2, wh=fh*.66;
+      if(f===0 && b===door){
+        g.fillStyle='#2E4462'; g.fillRect(wx+ww*.18,y0+fh*.32,ww*.64,fh*.68);
+        g.fillStyle=dusk?'#FFD9A3':'#9FBEDF'; g.fillRect(wx+ww*.24,y0+fh*.38,ww*.52,fh*.5);
+        if(sign){ const sw=Math.min(bayW*1.2,ww*1.5), sh=fh*.17; g.fillStyle='#12315C'; g.fillRect(wx+ww/2-sw/2,y0+fh*.08,sw,sh); g.fillStyle='#FFFFFF'; g.font='700 '+Math.max(8,Math.round(sh*.58))+'px "Plus Jakarta Sans", sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('COZYKOS', wx+ww/2, y0+fh*.08+sh/2+1); }
+        continue;
+      }
+      const lit = dusk && R()<.6;
+      const gl = g.createLinearGradient(wx,wy,wx+ww,wy+wh);
+      if(lit){ gl.addColorStop(0,'#FFE1B0'); gl.addColorStop(1,'#F2B575'); } else { gl.addColorStop(0, dusk?'#4E6C96':'#6893C0'); gl.addColorStop(1, dusk?'#8AA3C6':'#BCD4EC'); }
+      g.fillStyle=gl; g.fillRect(wx,wy,ww,wh);
+      g.fillStyle='rgba(255,255,255,.5)'; g.fillRect(wx+ww/2-1,wy,2,wh);
+      g.strokeStyle='#2E4462'; g.lineWidth=Math.max(1,fh*.02); g.strokeRect(wx,wy,ww,wh);
+      if(f>0 && R()<.6){ const bx=wx-bayW*.07, bwid=ww+bayW*.14; g.fillStyle='rgba(255,255,255,.4)'; g.fillRect(bx,wy+wh*.6,bwid,wh*.4); g.fillStyle='#22344E'; g.fillRect(bx,wy+wh*.6,bwid,Math.max(2,fh*.03)); }
+    }
+  }
+  const fin = 1+Math.floor(R()*(bays-1));
+  g.fillStyle='#3B82D0'; g.fillRect(x+fin*bayW-Math.max(3,bayW*.05),top,Math.max(6,bayW*.1),H);
+}
+function drawExterior(g,w,h,R,mood,wide){
+  const horizon=h*.6, dusk=mood==='dusk';
+  drawSky(g,w,h,horizon,mood,R);
+  drawMountains(g,w,horizon,R,dusk?'#566C98':'#C2D5EB',h*.15,horizon*.9);
+  drawMountains(g,w,horizon,R,dusk?'#475D86':'#A8C2DF',h*.09,horizon*.98);
+  g.fillStyle=dusk?'#C5CCD6':'#E5ECF2'; g.fillRect(0,horizon,w,h-horizon);
+  g.fillStyle=dusk?'#6C8D7A':'#A6CBAC'; g.fillRect(0,horizon,w,h*.06);
+  const fh = h*(wide?.105:.14), base = horizon + h*(wide?.17:.21);
+  let specs;
+  if(wide){ const bw=w*.19; specs=[0,1,2,3].map(i=>({x:w*.05+i*(bw+w*.045), bw, floors:2+Math.floor(R()*3)})); }
+  else if(R()<.5){ specs=[{x:w*lerp(.18,.3,R()), bw:w*.46, floors:3+Math.floor(R()*2)}]; }
+  else { specs=[{x:w*.07,bw:w*.36,floors:3+Math.floor(R()*2)},{x:w*.52,bw:w*.36,floors:2+Math.floor(R()*3)}]; }
+  specs.forEach((s,i)=>{ drawTree(g,s.x-fh*.15,base-fh*.25,fh*1.1,R,mood); drawBuilding(g,s.x,base,s.bw,s.floors,fh,R,mood,i===0||!wide||i===2); });
+  g.fillStyle=dusk?'#AEB7C4':'#D5DDE6'; g.fillRect(0,h*.9,w,h*.1);
+  g.fillStyle=dusk?'rgba(255,255,255,.35)':'rgba(255,255,255,.8)'; for(let x=w*.02;x<w;x+=w*.09) g.fillRect(x,h*.945,w*.04,h*.008);
+  const n = wide?5:3; for(let i=0;i<n;i++){ drawTree(g, w*lerp(0,1,(i+R()*.6)/n), h*.9, h*lerp(.16,.24,R()), R, mood); }
+}
+function drawRoom(g,w,h,R){
+  if(R()<.5){ g.translate(w,0); g.scale(-1,1); }
+  const fy=h*.74;
+  g.fillStyle='#EDF1F6'; g.fillRect(0,0,w,fy);
+  g.fillStyle='#DCE7F3'; g.fillRect(0,0,w*.52,fy);
+  g.fillStyle='#D8C1A2'; g.fillRect(0,fy,w,h-fy);
+  g.strokeStyle='rgba(120,90,60,.2)'; g.lineWidth=2; for(let i=0;i<=10;i++){ const x=w*i/10; g.beginPath(); g.moveTo(x,fy); g.lineTo(x+(x-w/2)*.7,h); g.stroke(); }
+  g.fillStyle='#FFFFFF'; g.fillRect(0,fy-h*.015,w,h*.015);
+  const wx=w*.6, wy=h*.1, ww=w*.3, wh=h*.4;
+  g.fillStyle='#FFFFFF'; g.fillRect(wx-8,wy-8,ww+16,wh+16);
+  const sg=g.createLinearGradient(0,wy,0,wy+wh); sg.addColorStop(0,'#94BEEA'); sg.addColorStop(1,'#E8F2FB'); g.fillStyle=sg; g.fillRect(wx,wy,ww,wh);
+  g.save(); g.beginPath(); g.rect(wx,wy,ww,wh); g.clip(); drawMountains(g,wx+ww,wy+wh,R,'#A8C2DF',wh*.25,wy+wh*.8); g.fillStyle='#8DBF9C'; g.fillRect(wx,wy+wh*.86,ww,wh*.14); g.restore();
+  g.fillStyle='#FFFFFF'; g.fillRect(wx+ww/2-3,wy,6,wh); g.fillRect(wx,wy+wh*.5-3,ww,6);
+  g.fillStyle='#C3D6EC'; g.fillRect(wx-w*.035,wy-12,w*.04,wh+30); g.fillRect(wx+ww-w*.005,wy-12,w*.04,wh+30);
+  const blankets=['#5E8FCB','#7FA8D6','#3F6FA8','#A7C3E3']; const bl=blankets[Math.floor(R()*4)];
+  g.fillStyle='#9DB8D6'; rrect(g,w*.05,h*.36,w*.44,h*.24,14); g.fill();
+  g.fillStyle='#B89470'; g.fillRect(w*.04,h*.64,w*.47,h*.1);
+  g.fillStyle='#FFFFFF'; rrect(g,w*.04,h*.57,w*.47,h*.08,10); g.fill();
+  g.fillStyle=bl; rrect(g,w*.2,h*.555,w*.31,h*.12,10); g.fill();
+  g.fillStyle='#FFFFFF'; g.strokeStyle='#D7E2EE'; g.lineWidth=2; rrect(g,w*.065,h*.5,w*.11,h*.075,10); g.fill(); g.stroke(); rrect(g,w*.18,h*.505,w*.1,h*.07,10); g.fill(); g.stroke();
+  g.fillStyle='#B89470'; g.fillRect(w*.08,h*.22,w*.3,h*.014);
+  const bk=['#3B82D0','#12315C','#E7B76A','#8DC39F','#C9D6E4']; let bx=w*.09; for(let i=0;i<7;i++){ const bw=w*lerp(.012,.02,R()), bh=h*lerp(.06,.09,R()); g.fillStyle=bk[i%5]; g.fillRect(bx,h*.22-bh,bw,bh); bx+=bw+2; }
+  g.fillStyle='#FFFFFF'; g.fillRect(w*.26,h*.12,w*.09,h*.075); g.fillStyle='#3B82D0'; g.fillRect(w*.27,h*.13,w*.07,h*.055);
+  g.fillStyle='#B89470'; g.fillRect(w*.58,h*.58,w*.34,h*.025); g.fillRect(w*.6,h*.6,w*.012,h*.14); g.fillRect(w*.9,h*.6,w*.012,h*.14);
+  g.fillStyle='#A9B4C2'; g.fillRect(w*.66,h*.535,w*.11,h*.045); g.fillStyle='#8792A2'; g.fillRect(w*.645,h*.578,w*.14,h*.006);
+  g.fillStyle='#22344E'; g.fillRect(w*.845,h*.47,w*.006,h*.11); g.beginPath(); g.moveTo(w*.82,h*.47); g.lineTo(w*.875,h*.47); g.lineTo(w*.862,h*.43); g.lineTo(w*.833,h*.43); g.closePath(); g.fill();
+  g.fillStyle='#22344E'; g.fillRect(w*.7,h*.63,w*.1,h*.02); g.fillRect(w*.705,h*.65,w*.01,h*.09); g.fillRect(w*.785,h*.65,w*.01,h*.09); g.fillRect(w*.785,h*.54,w*.012,h*.1);
+  g.fillStyle='#E7D7C3'; g.fillRect(w*.935,h*.66,w*.05,h*.08);
+  g.fillStyle='#6EA282'; for(let i=0;i<6;i++){ g.beginPath(); g.ellipse(w*(.96+lerp(-.03,.03,R())),h*(.6-lerp(0,.08,R())),w*.018,h*.04,lerp(-.8,.8,R()),0,Math.PI*2); g.fill(); }
+}
+function drawCafe(g,w,h,R,mood){
+  const horizon=h*.6; drawSky(g,w,h,horizon,mood,R);
+  drawMountains(g,w,horizon,R,'#C2D5EB',h*.14,horizon*.9);
+  g.fillStyle='#E5ECF2'; g.fillRect(0,horizon,w,h-horizon);
+  const x=w*.14, fw=w*.72, top=h*.2, base=h*.84;
+  g.fillStyle='#F8FAFC'; g.fillRect(x,top,fw,base-top);
+  g.fillStyle='#22344E'; g.fillRect(x-w*.015,top-h*.04,fw+w*.03,h*.04);
+  g.fillStyle='#12315C'; g.fillRect(x+fw*.08,top+h*.04,fw*.36,h*.08);
+  g.fillStyle='#FFFFFF'; g.font='700 '+Math.round(h*.045)+'px "Plus Jakarta Sans", sans-serif'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('COZYCOFF', x+fw*.26, top+h*.082);
+  const gx=x+fw*.06, gy=top+h*.2, gw=fw*.6, gh=base-gy;
+  const ig=g.createLinearGradient(0,gy,0,base); ig.addColorStop(0,'#F7E3C8'); ig.addColorStop(1,'#E8C59B'); g.fillStyle=ig; g.fillRect(gx,gy,gw,gh);
+  g.fillStyle='rgba(60,45,30,.25)'; for(let i=0;i<3;i++){ const tx=gx+gw*(.18+i*.3); g.fillRect(tx-gw*.07,gy+gh*.6,gw*.14,gh*.04); g.fillRect(tx-2,gy+gh*.64,4,gh*.3); }
+  g.fillStyle='#FFFFFF'; for(let i=1;i<4;i++) g.fillRect(gx+gw*i/4-2,gy,4,gh);
+  const aw=gw/10; for(let i=0;i<10;i++){ g.fillStyle=i%2?'#FFFFFF':'#3B82D0'; g.beginPath(); g.moveTo(gx+i*aw,gy-h*.05); g.lineTo(gx+(i+1)*aw,gy-h*.05); g.lineTo(gx+(i+1)*aw,gy); g.lineTo(gx+i*aw+aw/2,gy+h*.02); g.lineTo(gx+i*aw,gy); g.closePath(); g.fill(); }
+  g.fillStyle='#C49A6C'; g.fillRect(x+fw*.72,top+h*.12,fw*.24,base-top-h*.12);
+  g.fillStyle='#2E4462'; g.fillRect(x+fw*.78,base-h*.3,fw*.12,h*.3);
+  for(let i=0;i<3;i++){ const tx=w*(.2+i*.25); g.fillStyle='#22344E'; g.fillRect(tx-w*.04,h*.88,w*.08,h*.012); g.fillRect(tx-2,h*.89,4,h*.07); }
+  drawTree(g,w*.07,h*.92,h*.24,R,mood); drawTree(g,w*.94,h*.92,h*.26,R,mood);
+}
+function drawShuttle(g,w,h,R,mood){
+  const horizon=h*.62; drawSky(g,w,h,horizon,mood,R);
+  drawMountains(g,w,horizon,R,'#C2D5EB',h*.14,horizon*.9);
+  g.fillStyle='#E5ECF2'; g.fillRect(0,horizon,w,h-horizon);
+  drawBuilding(g,w*.58,horizon+h*.06,w*.3,3,h*.11,R,mood,true);
+  drawTree(g,w*.5,horizon+h*.06,h*.2,R,mood);
+  g.fillStyle='#C7CFD9'; g.fillRect(0,h*.72,w,h*.28);
+  g.fillStyle='#FFFFFF'; for(let x=w*.02;x<w;x+=w*.1) g.fillRect(x,h*.86,w*.05,h*.012);
+  const vx=w*.16, vy=h*.5, vw=w*.5, vh=h*.26;
+  g.fillStyle='#FFFFFF'; rrect(g,vx,vy,vw,vh,h*.05); g.fill();
+  g.beginPath(); g.moveTo(vx+vw-h*.05,vy); g.lineTo(vx+vw+w*.06,vy+vh*.42); g.lineTo(vx+vw+w*.06,vy+vh); g.lineTo(vx+vw-h*.05,vy+vh); g.closePath(); g.fill();
+  g.fillStyle='#3B82D0'; g.fillRect(vx,vy+vh*.62,vw+w*.06,vh*.12);
+  g.fillStyle='#4E6C96'; for(let i=0;i<4;i++) rrect(g,vx+vw*(.05+i*.22),vy+vh*.12,vw*.18,vh*.3,8), g.fill();
+  g.beginPath(); g.moveTo(vx+vw+w*.005,vy+vh*.12); g.lineTo(vx+vw+w*.045,vy+vh*.42); g.lineTo(vx+vw+w*.005,vy+vh*.42); g.closePath(); g.fill();
+  g.fillStyle='#12315C'; g.font='700 '+Math.round(vh*.12)+'px "Plus Jakarta Sans", sans-serif'; g.textAlign='left'; g.textBaseline='middle'; g.fillText('COZYSHUTTLE', vx+vw*.05, vy+vh*.53);
+  [vx+vw*.2, vx+vw*.85].forEach(cx=>{ g.fillStyle='#1E2A3A'; g.beginPath(); g.arc(cx,vy+vh,vh*.2,0,Math.PI*2); g.fill(); g.fillStyle='#B9C3D3'; g.beginPath(); g.arc(cx,vy+vh,vh*.08,0,Math.PI*2); g.fill(); });
+  drawTree(g,w*.06,h*.72,h*.24,R,mood); drawTree(g,w*.95,h*.72,h*.22,R,mood);
+}
+function makeIll(scene,seed,w,h,mood){
+  const key=[scene,seed,w,h,mood].join('|'); if(ILL.has(key)) return ILL.get(key);
+  const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); const R=mulberry(seed*9973+7);
+  if(scene==='kamar') drawRoom(g,w,h,R);
+  else if(scene==='cafe') drawCafe(g,w,h,R,mood);
+  else if(scene==='shuttle') drawShuttle(g,w,h,R,mood);
+  else drawExterior(g,w,h,R,mood,scene==='kawasan');
+  const url=c.toDataURL('image/jpeg',.86); ILL.set(key,url); return url;
+}
+function paint(root){
+  $$('img.ill', root).forEach(img => {
+    if(img.dataset.done) return;
+    const name = img.dataset.real || PHOTOS[img.dataset.photo];
+    const w = +img.dataset.w || 1200;
+    if(!img.closest('.hero') && !img.closest('.band')) img.loading = 'lazy';
+    img.decoding = 'async';
+    try {
+      if(name){ img.src = photoSrc(name, w); if(PHOTO_ALT[name]) img.alt = PHOTO_ALT[name]; img.classList.add('is-photo'); }
+      else img.src = makeIll(img.dataset.scene||'gedung', +img.dataset.seed||1, w, +img.dataset.h||800, img.dataset.mood||'day');
+    } catch(e) {}
+    img.dataset.done = '1';
+  });
+}
+
+/* ---------- komponen ---------- */
+function statusTags(p){
+  let s='';
+  if(p.status.includes('operasi')) s+='<span class="tag tag-good">Beroperasi</span>';
+  if(p.status.includes('investor')) s+= p.pra ? '<span class="tag tag-neutral">Pra-peluncuran</span>' : '<span class="tag tag-acc">Dibuka untuk investor</span>';
+  return s;
+}
+function proofLine(p){
+  if(p.occ) return '<span class="proof-line"><span class="dot"></span>Okupansi '+lastOcc(p)+'% · per Sep 2026 · contoh</span>';
+  if(p.pra) return '<span class="proof-line" style="color:var(--ink-3)"><span class="dot"></span>Data okupansi tersedia setelah beroperasi</span>';
+  return '<span class="proof-line" style="color:var(--ink-3)"><span class="dot"></span>Pembangunan berjalan · serah terima '+esc(p.serah)+'</span>';
+}
+function projCardLg(p){
+  const rows = [];
+  if(p.occ){ rows.push(['Jumlah kamar', p.kamar+' kamar']); rows.push(['Waiting list', p.wl+' orang']); }
+  if(p.rooms.length){ rows.push(['Sewa kamar mulai', fmtJt(Math.min(...p.rooms.map(r=>r.harga)))+'/bln']); }
+  if(p.units){ rows.push(['Unit investasi mulai', p.units[0].harga]); }
+  return '<article class="card pcard-lg"><div class="txt">'+
+    '<div class="ptitle"><div><h3>'+esc(p.name)+'</h3><p class="area">'+esc(p.area)+'</p></div></div>'+
+    '<div class="pmeta">'+statusTags(p)+'</div>'+
+    '<p class="muted" style="font-size:.95rem">'+esc(p.desc)+'</p>'+
+    '<div>'+rows.map(r=>'<div class="prow"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>').join('')+'</div>'+
+    proofLine(p)+
+    '<div class="btn-row" style="margin-top:auto"><a class="btn btn-primary btn-sm" href="#lokasi-'+p.id+'">Lihat kawasan</a></div>'+
+    '</div><div class="imgbox"><img class="ill" data-photo="proyek-'+p.id+'" data-scene="gedung" data-seed="'+p.seed+'" data-w="1200" data-h="800" alt="Ilustrasi sementara '+esc(p.name)+'"><span class="badge-img">'+(p.occ?'Beroperasi':(p.pra?'Pra-peluncuran':'Dibuka untuk investor'))+'</span></div></article>';
+}
+function projCardSm(p){
+  return '<a class="card pcard-sm" href="#lokasi-'+p.id+'"><div class="imgbox"><img class="ill" data-photo="proyek-'+p.id+'" data-scene="gedung" data-seed="'+p.seed+'" data-w="1000" data-h="625" alt="Ilustrasi sementara '+esc(p.name)+'"><span class="badge-img">'+(p.occ?'Beroperasi':(p.pra?'Pra-peluncuran':'Dibuka untuk investor'))+'</span></div>'+
+    '<div class="body"><h4 style="font-size:1.12rem">'+esc(p.name)+'</h4><p class="area" style="color:var(--ink-3);font-size:.86rem">'+esc(p.area)+'</p>'+proofLine(p)+
+    '<div class="pfoot"><span style="font-weight:600;font-size:.92rem">'+(p.rooms.length?'Kamar mulai '+fmtJt(Math.min(...p.rooms.map(r=>r.harga))):(p.units?p.units[0].harga:''))+'</span><span class="ms" aria-hidden="true" style="color:var(--accent)">arrow_forward</span></div></div></a>';
+}
+function renderHomeProjects(f){
+  const list = PROJECTS.filter(p => f==='semua' || p.status.includes(f));
+  const big = list.slice(0,2), small = list.slice(2);
+  $('#homeProjects').innerHTML = big.map(projCardLg).join('') + (small.length ? '<div class="pgrid">'+small.map(projCardSm).join('')+'</div>' : '');
+  paint($('#homeProjects'));
+}
+function renderEco(){
+  const map=$('#ecoMap'), n=ECO.length;
+  let html='<div class="eco-ring"></div><svg class="eco-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">';
+  const pos = ECO.map((e,i)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [50+37*Math.cos(a), 50+37*Math.sin(a)]; });
+  pos.forEach((p,i)=>{ html+='<line x1="50" y1="50" x2="'+p[0].toFixed(2)+'" y2="'+p[1].toFixed(2)+'" data-i="'+i+'" vector-effect="non-scaling-stroke"></line>'; });
+  html+='</svg><div class="eco-center"><b>CozyKos</b><span>satu sistem</span></div>';
+  ECO.forEach((e,i)=>{ html+='<button class="eco-node" type="button" data-i="'+i+'" aria-pressed="false" style="left:'+pos[i][0].toFixed(2)+'%;top:'+pos[i][1].toFixed(2)+'%"><span class="ms" aria-hidden="true">'+e.icon+'</span>'+esc(e.name)+'</button>'; });
+  map.innerHTML=html;
+  map.addEventListener('click', ev => { const b=ev.target.closest('.eco-node'); if(b) selectEco(+b.dataset.i); });
+  selectEco(0);
+}
+function selectEco(i){
+  const e=ECO[i];
+  $$('#ecoMap .eco-node').forEach(b=>b.setAttribute('aria-pressed', String(+b.dataset.i===i)));
+  $$('#ecoMap line').forEach(l=>l.classList.toggle('on', +l.dataset.i===i));
+  $('#ecoDetail').innerHTML='<p class="eyebrow">'+esc(e.name)+'</p><p class="big">'+esc(e.not)+'</p><p class="muted">'+esc(e.desc)+'</p>'+
+    '<div class="outcomes"><div class="outcome"><span class="who">Penghuni</span><span>'+esc(e.penghuni)+'</span></div><div class="outcome"><span class="who">Investor</span><span>'+esc(e.investor)+'</span></div></div>'+
+    '<a class="link-arrow" href="#ekosistem">Lihat semua lini ekosistem <span class="ms" aria-hidden="true">arrow_forward</span></a>';
+}
+function renderStd(el, full){
+  el.innerHTML = STANDARD.map(s=>'<div class="card std-card"><span class="n">CozyKos Standard '+s.n+'</span><h4>'+esc(s.t)+'</h4><p>'+esc(s.d)+'</p>'+(full?'<ul>'+s.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'</div>').join('');
+}
+function articleCard(a){
+  return '<button class="card acard" type="button" data-art="'+a.id+'"><span class="eyebrow">'+esc(a.seri)+'</span><h4 style="font-size:1.15rem">'+esc(a.t)+'</h4><p>'+esc(a.ex)+'</p><span class="foot"><span class="mono">'+a.menit+' menit baca</span><span class="ms" aria-hidden="true" style="color:var(--accent)">arrow_forward</span></span></button>';
+}
+
+/* ---------- Cozy Proof chart ---------- */
+let chartProj = 'siguragura', chartPts = [];
+function renderProofChips(){
+  const ops = PROJECTS.filter(p=>p.occ);
+  $('#proofChips').innerHTML = ops.map(p=>'<button class="chip" type="button" data-p="'+p.id+'" aria-pressed="'+(p.id===chartProj)+'">'+esc(p.short)+'</button>').join('');
+}
+function drawChart(host, p, opts){
+  opts = opts || {};
+  const W = Math.max(280, host.clientWidth || 640), H = opts.h || (W < 520 ? 220 : 280);
+  const m = {l:42, r:22, t:24, b:30}, iw = W-m.l-m.r, ih = H-m.t-m.b, n = p.occ.length;
+  const x = i => m.l + iw*i/(n-1), y = v => m.t + ih*(1-v/100);
+  let s = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Grafik okupansi '+esc(p.name)+' dua belas bulan terakhir">';
+  [0,25,50,75,100].forEach(v=>{ s+='<line class="ch-grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+y(v)+'" y2="'+y(v)+'"></line><text class="ch-axis" x="'+(m.l-8)+'" y="'+(y(v)+4)+'" text-anchor="end">'+v+'%</text>'; });
+  const step = W < 520 ? 3 : 1;
+  MONTHS.forEach((mm,i)=>{ if(i%step===0 || i===n-1) s+='<text class="ch-axis" x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle">'+mm+'</text>'; });
+  const pts = p.occ.map((v,i)=>[x(i),y(v)]);
+  const line = pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
+  s+='<path class="ch-area" d="'+line+' L'+x(n-1)+' '+y(0)+' L'+x(0)+' '+y(0)+' Z"></path><path class="ch-line" d="'+line+'"></path>';
+  const lp = pts[n-1];
+  s+='<circle class="ch-dot" cx="'+lp[0]+'" cy="'+lp[1]+'" r="5"></circle><text class="ch-end" x="'+(lp[0]-8)+'" y="'+(lp[1]-12)+'" text-anchor="end">'+p.occ[n-1]+'%</text>';
+  s+='<line class="ch-cross" id="'+(opts.id||'c')+'-cross" x1="0" x2="0" y1="'+m.t+'" y2="'+(m.t+ih)+'" visibility="hidden"></line><circle class="ch-dot" id="'+(opts.id||'c')+'-hdot" r="5" visibility="hidden"></circle>';
+  s+='<rect x="'+m.l+'" y="'+m.t+'" width="'+iw+'" height="'+ih+'" fill="transparent" class="ch-hit"></rect></svg><div class="tip" hidden></div>';
+  host.innerHTML = s;
+  const svg = host.querySelector('svg'), tip = host.querySelector('.tip'), cross = host.querySelector('.ch-cross'), hdot = svg.querySelectorAll('.ch-dot')[1];
+  const move = ev => {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n-1, Math.round((sx - m.l)/iw*(n-1))));
+    cross.setAttribute('x1',pts[i][0]); cross.setAttribute('x2',pts[i][0]); cross.setAttribute('visibility','visible');
+    hdot.setAttribute('cx',pts[i][0]); hdot.setAttribute('cy',pts[i][1]); hdot.setAttribute('visibility','visible');
+    tip.hidden = false; tip.innerHTML = MONTHS[i]+'<br><b>'+p.occ[i]+'%</b> okupansi';
+    tip.style.left = (pts[i][0]*r.width/W)+'px'; tip.style.top = (pts[i][1]*r.height/H)+'px';
+  };
+  const leave = () => { tip.hidden = true; cross.setAttribute('visibility','hidden'); hdot.setAttribute('visibility','hidden'); };
+  const hit = svg.querySelector('.ch-hit');
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move); hit.addEventListener('pointerleave', leave);
+}
+function renderProof(){
+  const p = proj(chartProj);
+  $('#chartTitle').textContent = p.name;
+  drawChart($('#chartBox'), p, {id:'main'});
+  const avg = Math.round(p.occ.reduce((a,b)=>a+b,0)/p.occ.length);
+  const full = p.occ.filter(v=>v===100).length;
+  $('#kpis').innerHTML = '<div class="kpi"><b>'+avg+'%</b><span>Rata-rata 12 bulan</span></div><div class="kpi"><b>'+full+' dari 12</b><span>Bulan dengan okupansi 100%</span></div><div class="kpi"><b>'+p.wl+'</b><span>Orang di waiting list</span></div><div class="kpi"><b>'+p.kamar+'</b><span>Jumlah kamar</span></div>';
+  const ops = PROJECTS.filter(q=>q.occ);
+  $('#tblWrap').innerHTML = '<table class="data"><thead><tr><th>Bulan</th>'+ops.map(q=>'<th>'+esc(q.short)+'</th>').join('')+'</tr></thead><tbody>'+MONTHS.map((mm,i)=>'<tr><td>'+mm+'</td>'+ops.map(q=>'<td>'+q.occ[i]+'%</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+
+/* ---------- Unit investasi ---------- */
+const UF = { lok:'semua', tipe:'semua', s:'semua' };
+function renderUnits(){
+  let list = PROJECTS.filter(p=>p.units);
+  if(UF.lok!=='semua') list = list.filter(p=>p.id===UF.lok);
+  if(UF.tipe==='kecil') list = list.filter(p=>p.units.some(u=>u.kamar<=12));
+  if(UF.tipe==='besar') list = list.filter(p=>p.units.some(u=>u.kamar>12));
+  if(UF.s==='tersedia') list = list.filter(p=>!p.pra);
+  if(UF.s==='pra') list = list.filter(p=>p.pra);
+  $('#uCount').textContent = list.length + ' proyek ditemukan';
+  if(!list.length){ $('#unitList').innerHTML = '<div class="card empty"><h4>Belum ada proyek yang cocok</h4><p>Coba ubah lokasi atau status, atau tekan Reset filter.</p></div>'; return; }
+  $('#unitList').innerHTML = list.map(p=>'<article class="card pcard-lg"><div class="txt">'+
+    '<div class="ptitle"><div><h3>'+esc(p.name)+'</h3><p class="area">'+esc(p.area)+'</p></div><span class="tag tag-ex">Contoh</span></div>'+
+    '<div class="pmeta">'+statusTags(p)+'</div>'+
+    '<p class="muted" style="font-size:.95rem">'+esc(p.desc)+'</p>'+
+    '<div>'+p.units.map(u=>'<div class="prow"><span>'+u.tipe+' · '+u.kamar+' kamar</span><span>'+(u.harga.startsWith('Rp')?'mulai '+u.harga:u.harga)+'</span></div>').join('')+
+    '<div class="prow"><span>Serah terima</span><span>'+esc(p.serah)+'</span></div>'+
+    (p.sisaUnit!=null?'<div class="prow"><span>Unit tersisa</span><span>'+p.sisaUnit+' unit</span></div>':'')+'</div>'+
+    '<div class="btn-row" style="margin-top:auto"><button class="btn btn-primary btn-sm" type="button" data-ask="'+p.id+'">'+(p.pra?'Daftar minat':'Tanya unit ini')+'</button><a class="btn btn-ghost btn-sm" href="#lokasi-'+p.id+'">Detail kawasan</a></div>'+
+    '</div><div class="imgbox"><img class="ill" data-photo="proyek-'+p.id+'" data-scene="gedung" data-seed="'+p.seed+'" data-w="1200" data-h="800" alt="Ilustrasi sementara '+esc(p.name)+'"><span class="badge-img">'+(p.pra?'Pra-peluncuran':(p.sisaUnit+' unit tersisa'))+'</span></div></article>').join('');
+  paint($('#unitList'));
+}
+
+/* ---------- Cek sebelum investasi ---------- */
+function renderCek(){
+  $('#cekList').innerHTML = CEK.map((c,i)=>'<div class="cek-item"><span class="cek-n">'+(i+1)+'</span><div class="q"><h4>'+esc(c.t)+'</h4><p>'+esc(c.q)+'</p><div class="cz"><b>Di CozyKos:</b> '+esc(c.cz)+'</div></div><label class="cek-toggle" for="cek'+i+'"><input type="checkbox" id="cek'+i+'" data-cek>Developer pilihan saya sudah punya ini</label></div>').join('') +
+    '<div class="cek-score"><div><span class="eyebrow">Developer yang Anda pertimbangkan</span><br><b id="cekScore">0 dari 5</b></div><span id="cekMsg" style="max-width:44ch;font-size:.92rem">Centang poin yang sudah dipenuhi untuk melihat hasilnya.</span></div>';
+  $('#cekList').addEventListener('change', ()=>{
+    const n = $$('#cekList input[data-cek]').filter(x=>x.checked).length;
+    $('#cekScore').textContent = n+' dari 5';
+    $('#cekMsg').textContent = n===5 ? 'Semua poin terpenuhi. Pastikan setiap jawaban disertai bukti, bukan janji.' : n>=3 ? 'Sebagian besar terpenuhi. Tanyakan bukti untuk poin yang belum dicentang.' : 'Masih banyak yang belum terjawab. Minta datanya sebelum memutuskan.';
+  });
+}
+
+/* ---------- Cari kos ---------- */
+const RF = { kampus:'semua', tipe:'semua', harga:2.6, ada:false };
+const KAMPUS = [...new Set(PROJECTS.flatMap(p=>p.kampus))].sort();
+function allRooms(){ return PROJECTS.flatMap(p=>p.rooms.map((r,i)=>({...r, p, idx:i}))); }
+const FAC = { Standar:[['shower','Kamar mandi dalam'],['bed','Kasur dan lemari'],['desk','Meja belajar'],['wifi','Wi-Fi']],
+  Deluxe:[['shower','Kamar mandi dalam'],['ac_unit','AC'],['desk','Meja belajar'],['wifi','Wi-Fi']],
+  Suite:[['shower','Kamar mandi dalam'],['ac_unit','AC'],['desk','Meja kerja'],['wifi','Wi-Fi']] };
+function roomCard(r){
+  const ok = r.sisa>0;
+  return '<article class="card rcard"><div class="imgbox"><img class="ill" data-photo="kamar-'+r.p.id+'-'+r.tipe.toLowerCase()+'" data-scene="kamar" data-seed="'+(r.p.seed*7+r.idx*3)+'" data-w="900" data-h="675" alt="Ilustrasi sementara kamar '+esc(r.tipe)+' '+esc(r.p.name)+'"><span class="badge-img">'+esc(r.p.short)+'</span></div>'+
+    '<div class="body"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><h4>'+esc(r.tipe)+' · '+esc(r.p.short)+'</h4><span class="mono">'+esc(r.luas)+'</span></div>'+
+    '<div class="rprice">'+fmtJt(r.harga)+' <small>/ bulan · contoh</small></div>'+
+    '<div class="fac">'+FAC[r.tipe].map(f=>'<span><span class="ms" aria-hidden="true">'+f[0]+'</span>'+f[1]+'</span>').join('')+'</div>'+
+    '<div class="fac"><span><span class="ms" aria-hidden="true">school</span>'+r.p.kampus.map(esc).join(', ')+'</span></div>'+
+    '<span class="avail '+(ok?'ok':'full')+'">'+(ok? r.sisa+' kamar tersedia' : 'Penuh · '+r.wl+' orang di waiting list')+'</span>'+
+    '<div class="actions">'+(ok?'<button class="btn btn-primary btn-sm" type="button" data-cek-kamar="'+r.p.id+'|'+r.tipe+'">Cek kamar</button>':'<button class="btn btn-primary btn-sm" type="button" data-wl="'+r.p.id+'|'+r.tipe+'">Masuk waiting list</button>')+'<a class="btn btn-ghost btn-sm" href="#lokasi-'+r.p.id+'">Kawasan</a></div></div></article>';
+}
+function renderRooms(){
+  let list = allRooms();
+  if(RF.kampus!=='semua') list = list.filter(r=>r.p.kampus.includes(RF.kampus));
+  if(RF.tipe!=='semua') list = list.filter(r=>r.tipe===RF.tipe);
+  list = list.filter(r=>r.harga <= RF.harga + 1e-9);
+  if(RF.ada) list = list.filter(r=>r.sisa>0);
+  $('#rCount').textContent = list.length + ' tipe kamar ditemukan';
+  $('#roomList').innerHTML = list.length ? list.map(roomCard).join('') : '<div class="card empty" style="grid-column:1/-1"><h4>Belum ada kamar yang cocok</h4><p>Coba naikkan batas harga, pilih kampus lain, atau gabung waiting list.</p><button class="btn btn-soft btn-sm" type="button" data-scroll="waitlist">Gabung waiting list</button></div>';
+  paint($('#roomList'));
+}
+
+/* ---------- Lokasi detail ---------- */
+function renderLokasi(id){
+  const p = proj(id) || PROJECTS[0];
+  const v = $('#lokasiView');
+  const roomsHtml = p.rooms.length ? '<div class="rgrid">'+p.rooms.map((r,i)=>roomCard({...r,p,idx:i})).join('')+'</div>' :
+    '<div class="card empty"><h4>Kawasan ini belum dibuka untuk penghuni</h4><p>'+(p.pra?'Proyek masih pra-peluncuran.':'Pembangunan sedang berjalan, serah terima '+esc(p.serah)+'.')+' Gabung waiting list agar dikabari pertama.</p><button class="btn btn-primary btn-sm" type="button" data-wl="'+p.id+'|Yang mana saja">Masuk waiting list</button></div>';
+  const invHtml = (p.occ ? '<div class="card chart-card"><div><h3 style="font-size:1.1rem;margin-bottom:4px">Okupansi '+esc(p.short)+'</h3><p class="mono">Okt 2025 sampai Sep 2026 · data internal · <span style="color:var(--warn)">contoh</span></p></div><div class="chart-box" id="locChart"></div></div>' :
+      '<div class="card empty"><h4>Data okupansi muncul setelah beroperasi</h4><p>Sebagai gambaran, lihat okupansi proyek CozyKos yang sudah berjalan di Cozy Proof.</p><a class="btn btn-soft btn-sm" href="#investasi" data-goto="proof">Buka Cozy Proof</a></div>') +
+    (p.units ? '<div class="card" style="padding:clamp(16px,2.4vw,28px);margin-top:12px"><h3 style="font-size:1.1rem;margin-bottom:10px">Unit investasi</h3>'+p.units.map(u=>'<div class="prow"><span>'+u.tipe+' · '+u.kamar+' kamar</span><span>'+(u.harga.startsWith('Rp')?'mulai '+u.harga:u.harga)+'</span></div>').join('')+'<div class="prow"><span>Serah terima</span><span>'+esc(p.serah)+'</span></div><div class="btn-row" style="margin-top:16px"><button class="btn btn-primary btn-sm" type="button" data-ask="'+p.id+'">'+(p.pra?'Daftar minat':'Tanya unit ini')+'</button></div></div>' :
+      '<div class="card" style="padding:clamp(16px,2.4vw,28px);margin-top:12px"><h3 style="font-size:1.1rem;margin-bottom:6px">Unit investasi</h3><p class="muted">Seluruh unit di kawasan ini sudah dimiliki investor. Lihat proyek yang sedang dibuka di halaman investasi.</p><div class="btn-row" style="margin-top:14px"><a class="btn btn-soft btn-sm" href="#investasi" data-goto="unit">Lihat unit tersedia</a></div></div>');
+  v.innerHTML =
+    '<div class="hero hero-sm"><img class="ill" data-photo="proyek-'+p.id+'" data-scene="gedung" data-seed="'+p.seed+'" data-w="1800" data-h="900" alt="Ilustrasi sementara '+esc(p.name)+'"><div class="hero-body">'+
+      '<nav class="crumbs" aria-label="Jejak halaman"><a href="#cari-kos">Cari Kos</a><span>/</span><span>'+esc(p.short)+'</span></nav>'+
+      '<h1>'+esc(p.name)+'</h1><p class="lead">'+esc(p.desc)+'</p></div></div>'+
+    '<div class="loc-head"><div style="display:grid;gap:10px"><div class="pmeta">'+statusTags(p)+'</div>'+
+      '<div class="fac" style="font-size:.9rem"><span><span class="ms" aria-hidden="true">location_on</span>'+esc(p.area)+'</span><span><span class="ms" aria-hidden="true">school</span>'+p.kampus.map(esc).join(', ')+'</span></div></div>'+
+      '<div class="tabs" role="tablist" aria-label="Tampilan untuk"><button type="button" role="tab" id="tabP" aria-selected="true" aria-controls="panP">Untuk penyewa</button><button type="button" role="tab" id="tabI" aria-selected="false" aria-controls="panI">Untuk investor</button></div></div>'+
+    '<div id="panP" role="tabpanel" aria-labelledby="tabP" style="margin-top:20px">'+roomsHtml+
+      '<div class="block" style="margin-top:48px"><div class="block-head"><div><p class="eyebrow">Di kawasan ini</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Layanan yang <span class="accent">sudah berjalan</span></h2></div><a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' Malang')+'" target="_blank" rel="noopener">Buka di Google Maps <span class="ms" aria-hidden="true">north_east</span></a></div>'+
+      '<div class="chips">'+p.services.map(s=>'<span class="chip" style="cursor:default;display:inline-flex;align-items:center;gap:6px"><span class="ms" aria-hidden="true" style="color:var(--accent);font-size:18px">'+ecoIcon(s)+'</span>'+esc(s)+'</span>').join('')+'</div></div>'+
+    '</div>'+
+    '<div id="panI" role="tabpanel" aria-labelledby="tabI" style="margin-top:20px" hidden>'+invHtml+'</div>'+
+    '<section class="block" style="margin-top:56px"><div class="block-head"><div><p class="eyebrow">Galeri</p><h2 style="font-size:clamp(1.5rem,2.6vw,2.1rem)">Gambar <span class="accent">kawasan</span></h2></div><p>Gambar dari materi proyek '+esc(p.name)+'. Nanti bisa ditambah foto dan video asli saat kawasan sudah dihuni.</p></div>'+
+      ((GALLERY[p.id]||[]).length ? '<div class="gallery">'+GALLERY[p.id].map(n=>'<img class="ill" data-real="'+n+'" data-w="900" data-h="675" alt="'+esc(PHOTO_ALT[n]||p.name)+'">').join('')+'</div>'
+        : '<div class="card empty"><h4>Foto kawasan menyusul</h4><p>Gambar '+esc(p.name)+' belum tersedia di folder foto yang dipakai website ini.</p></div>')+'</section>'+
+    '<p class="mono" style="margin-top:20px">Instagram kawasan: <a href="https://www.instagram.com/'+p.ig+'/" target="_blank" rel="noopener" style="color:var(--accent-ink)">@'+p.ig+'</a></p>';
+  paint(v);
+  const tabs = [['tabP','panP'],['tabI','panI']];
+  tabs.forEach(([t,pn])=>$('#'+t).addEventListener('click', ()=>{
+    tabs.forEach(([t2,p2])=>{ $('#'+t2).setAttribute('aria-selected', String(t2===t)); $('#'+p2).hidden = t2!==t; });
+    if(t==='tabI' && p.occ) drawChart($('#locChart'), p, {id:'loc', h:240});
+  }));
+}
+
+/* ---------- Wawasan ---------- */
+let artSeri = 'Semua';
+function renderArticles(){
+  const series = ['Semua', ...new Set(ARTICLES.map(a=>a.seri))];
+  $('#artChips').innerHTML = series.map(s=>'<button class="chip" type="button" data-seri="'+esc(s)+'" aria-pressed="'+(s===artSeri)+'">'+esc(s)+'</button>').join('');
+  $('#artList').innerHTML = ARTICLES.filter(a=>artSeri==='Semua'||a.seri===artSeri).map(articleCard).join('');
+}
+function openArticle(id){
+  const a = ARTICLES.find(x=>x.id===id); if(!a) return;
+  if(location.hash !== '#wawasan'){ pendingArticle = id; location.hash = 'wawasan'; return; }
+  const r = $('#reader');
+  r.innerHTML = '<article class="card reader"><div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><span class="eyebrow">'+esc(a.seri)+' · '+a.menit+' menit baca</span><button class="btn btn-ghost btn-sm" type="button" id="closeReader"><span class="ms" aria-hidden="true">close</span>Tutup</button></div><h2>'+esc(a.t)+'</h2><div class="body">'+a.body.map(b=>b[0]==='h'?'<h4>'+esc(b[1])+'</h4>':'<p>'+esc(b[1])+'</p>').join('')+'</div></article>';
+  r.hidden = false; r.scrollIntoView({behavior:'smooth', block:'start'});
+  $('#closeReader').addEventListener('click', ()=>{ r.hidden = true; });
+}
+let pendingArticle = null;
+
+/* ---------- Forms ---------- */
+function validate(form, ids){
+  let ok = true;
+  ids.forEach(id=>{
+    const el = $('#'+id), err = $('.err[data-for="'+id+'"]', form), v = el.value.trim();
+    let msg = '';
+    if(!v) msg = 'Wajib diisi.';
+    else if(el.type==='tel' && v.replace(/\D/g,'').length < 9) msg = 'Nomor WhatsApp terlalu pendek. Contoh: 0812 3456 7890.';
+    err.textContent = msg; if(msg) ok = false;
+  });
+  return ok;
+}
+function setupForm(formId, ids, doneId, team, buildMsg){
+  const form = $('#'+formId);
+  ids.forEach(id=>$('#'+id).addEventListener('input', ()=>{ $('.err[data-for="'+id+'"]', form).textContent=''; }));
+  form.addEventListener('submit', ev=>{
+    ev.preventDefault();
+    if(!validate(form, ids)) return;
+    const msg = buildMsg();
+    const d = $('#'+doneId);
+    d.innerHTML = '<div class="form-done"><b>Data diterima di draf ini.</b><span style="font-size:.9rem;color:var(--ink-2)">Form belum tersambung. Di website final, data ini masuk ke spreadsheet tim dan diteruskan ke WhatsApp '+(team==='investasi'?'tim investasi':'tim pemasaran kamar')+'. Pesan yang akan dikirim:</span><pre>'+esc(msg)+'</pre></div>';
+    d.hidden = false;
+  });
+}
+
+/* ---------- Router ---------- */
+const PAGES = ['profil','beranda','investasi','cari-kos','lokasi','ekosistem','wawasan','kontak'];
+let pendingScroll = null;
+function route(){
+  let h = (location.hash || '#profil').slice(1), page = h, locId = null;
+  if(h === 'tentang') page = 'profil';
+  if(h.startsWith('lokasi-')){ page = 'lokasi'; locId = h.slice(7); }
+  if(!PAGES.includes(page)) page = 'profil';
+  $$('.page').forEach(s=>{ s.hidden = s.dataset.page !== page; });
+  const navKey = page==='lokasi' ? 'cari-kos' : page;
+  $$('[data-nav]').forEach(a=>{ if(a.dataset.nav===navKey) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  $('#mobileMenu').hidden = true; $('#menuBtn').setAttribute('aria-expanded','false');
+  if(page==='lokasi') renderLokasi(locId);
+  const el = $('.page[data-page="'+page+'"]'); paint(el);
+  if(page==='investasi') renderProof();
+  if(page==='wawasan' && pendingArticle){ const id = pendingArticle; pendingArticle = null; setTimeout(()=>openArticle(id), 30); return; }
+  if(pendingScroll){ const id = pendingScroll; pendingScroll = null; setTimeout(()=>{ const t=document.getElementById(id); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); }, 40); }
+  else window.scrollTo({top:0,left:0,behavior:'instant'});
+}
+
+/* ---------- Init ---------- */
+function init(){
+  $('#statWl').textContent = PROJECTS.reduce((a,p)=>a+p.wl,0);
+  renderHomeProjects('semua');
+  renderEco();
+  renderStd($('#stdHome'), false);
+  renderStd($('#stdFull'), true);
+  $('#homeArticles').innerHTML = ARTICLES.slice(0,3).map(articleCard).join('');
+  renderProofChips();
+  const unitProj = PROJECTS.filter(p=>p.units);
+  $('#uLok').innerHTML += unitProj.map(p=>'<option value="'+p.id+'">'+esc(p.short)+'</option>').join('');
+  renderUnits(); renderCek();
+  $('#fKampus').innerHTML += KAMPUS.map(k=>'<option>'+esc(k)+'</option>').join('');
+  $('#fHargaOut').textContent = fmtJt(RF.harga);
+  renderRooms();
+  $('#lokasiGrid').innerHTML = PROJECTS.map(projCardSm).join('');
+  $('#hidupCards').innerHTML = ECO.filter(e=>['mycozykos','estate','cozycoff','shuttle','laundry','mart'].includes(e.id)).map(e=>'<div class="card ecard"><div class="head"><span class="ico"><span class="ms" aria-hidden="true">'+e.icon+'</span></span><h4>'+esc(e.name)+'</h4></div><p>'+esc(e.penghuni)+'</p></div>').join('');
+  $('#ecoCards').innerHTML = ECO.map(e=>'<div class="card ecard">'+'<div class="head"><span class="ico"><span class="ms" aria-hidden="true">'+e.icon+'</span></span><h4>'+esc(e.name)+'</h4></div><p class="not">'+esc(e.not)+'</p><p>'+esc(e.desc)+'</p><div class="outcomes"><div class="outcome"><span class="who">Penghuni</span><span>'+esc(e.penghuni)+'</span></div><div class="outcome"><span class="who">Investor</span><span>'+esc(e.investor)+'</span></div></div></div>').join('');
+  renderArticles();
+  const opts = PROJECTS.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
+  $('#sProyek').innerHTML = opts; $('#wLokasi').innerHTML = opts;
+  $('#igList').innerHTML = ['cozykos.id','siguraguracozykos','brawijayacozykos','maahyracozykos','harmonicozykos','sukarnohattacozykos'].map(h=>'<a href="https://www.instagram.com/'+h+'/" target="_blank" rel="noopener">@'+h+'</a>').join('');
+  $$('[data-wa-num]').forEach(el=>{ const n = CONTACT[el.dataset.waNum]; el.textContent = n ? '+'+n : 'Nomor menyusul'; });
+
+  setupForm('formSurvei',['sNama','sWa'],'sDone','investasi',()=>'Halo CozyKos, saya '+$('#sNama').value.trim()+' ('+$('#sWa').value.trim()+'). Saya ingin survei '+$('#sProyek').selectedOptions[0].text+', waktu: '+$('#sWaktu').value+'.'+($('#sCatatan').value.trim()?' Catatan: '+$('#sCatatan').value.trim():''));
+  setupForm('formWl',['wNama','wWa'],'wDone','penyewa',()=>'Halo CozyKos, saya '+$('#wNama').value.trim()+' ('+$('#wWa').value.trim()+'). Saya ingin masuk waiting list '+$('#wLokasi').selectedOptions[0].text+', tipe '+$('#wTipe').value+', rencana masuk: '+$('#wKapan').value+'.');
+
+  document.addEventListener('click', ev=>{
+    const t = ev.target.closest('button, a'); if(!t) return;
+    if(t.dataset.scroll){ const el = document.getElementById(t.dataset.scroll); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    if(t.dataset.goto){ pendingScroll = t.dataset.goto; if(location.hash === t.getAttribute('href')){ ev.preventDefault(); route(); } return; }
+    if(t.dataset.wa){ $('#waPanel').hidden = true; $('#waFab').setAttribute('aria-expanded','false'); openWa(t.dataset.wa); return; }
+    if(t.hasAttribute('data-compro')){ if(COMPRO_READY){ window.location.href = COMPRO_PDF; } else { toast('Tombol unduh aktif setelah website dihosting. Di tampilan draf ini, unduhan masih diblokir.'); } return; }
+    if(t.dataset.copy){
+      const val = t.dataset.copy, target = document.getElementById(t.dataset.copyTarget || '');
+      const fallback = () => { if(target){ const r = document.createRange(); r.selectNodeContents(target); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } toast('Nomor sudah ditandai. Salin dengan Ctrl+C atau tekan lama.'); };
+      try { navigator.clipboard.writeText(val).then(() => toast('Nomor call center disalin.'), fallback); } catch(e){ fallback(); }
+      return;
+    }
+    if(t.dataset.art){ openArticle(t.dataset.art); return; }
+    if(t.dataset.seri){ artSeri = t.dataset.seri; renderArticles(); return; }
+    if(t.dataset.ask){ const p = proj(t.dataset.ask); openWa('investasi', 'Halo CozyKos, saya ingin bertanya tentang unit investasi di '+p.name+'.'); return; }
+    if(t.dataset.cekKamar){ const [id,tipe] = t.dataset.cekKamar.split('|'); openWa('penyewa','Halo CozyKos, saya ingin cek kamar '+tipe+' di '+proj(id).name+'.'); return; }
+    if(t.dataset.wl){ const [id,tipe] = t.dataset.wl.split('|'); const go = ()=>{ $('#wLokasi').value = id; const o=[...$('#wTipe').options].find(o=>o.text===tipe); if(o) $('#wTipe').value=o.text; document.getElementById('waitlist').scrollIntoView({behavior:'smooth',block:'start'}); };
+      if(location.hash !== '#cari-kos'){ location.hash = 'cari-kos'; setTimeout(go, 60); } else go(); return; }
+  });
+  $('#homeChips').addEventListener('click', ev=>{ const b=ev.target.closest('.chip'); if(!b) return; $$('#homeChips .chip').forEach(c=>c.setAttribute('aria-pressed', String(c===b))); renderHomeProjects(b.dataset.f); });
+  $('#proofChips').addEventListener('click', ev=>{ const b=ev.target.closest('.chip'); if(!b) return; chartProj=b.dataset.p; $$('#proofChips .chip').forEach(c=>c.setAttribute('aria-pressed', String(c===b))); renderProof(); });
+  $('#tblToggle').addEventListener('click', ()=>{ const w=$('#tblWrap'); w.hidden=!w.hidden; $('#tblToggle').setAttribute('aria-expanded', String(!w.hidden)); $('#tblToggle').lastChild.textContent = w.hidden ? 'Lihat tabel' : 'Sembunyikan tabel'; });
+  $('#uLok').addEventListener('change', e=>{ UF.lok=e.target.value; renderUnits(); });
+  $('#uTipe').addEventListener('change', e=>{ UF.tipe=e.target.value; renderUnits(); });
+  $('#uStatus').addEventListener('click', ev=>{ const b=ev.target.closest('.chip'); if(!b) return; UF.s=b.dataset.s; $$('#uStatus .chip').forEach(c=>c.setAttribute('aria-pressed', String(c===b))); renderUnits(); });
+  $('#uReset').addEventListener('click', ()=>{ UF.lok='semua'; UF.tipe='semua'; UF.s='semua'; $('#uLok').value='semua'; $('#uTipe').value='semua'; $$('#uStatus .chip').forEach(c=>c.setAttribute('aria-pressed', String(c.dataset.s==='semua'))); renderUnits(); });
+  $('#fKampus').addEventListener('change', e=>{ RF.kampus=e.target.value==='Semua kampus'?'semua':e.target.value; renderRooms(); });
+  $('#fTipe').addEventListener('change', e=>{ RF.tipe=e.target.value==='Semua tipe'?'semua':e.target.value; renderRooms(); });
+  $('#fHarga').addEventListener('input', e=>{ RF.harga=+e.target.value; $('#fHargaOut').textContent=fmtJt(RF.harga); renderRooms(); });
+  $('#fAda').addEventListener('change', e=>{ RF.ada=e.target.checked; renderRooms(); });
+  $('#fReset').addEventListener('click', ()=>{ RF.kampus='semua'; RF.tipe='semua'; RF.harga=2.6; RF.ada=false; $('#fKampus').value='semua'; $('#fTipe').value='semua'; $('#fHarga').value=2.6; $('#fHargaOut').textContent=fmtJt(2.6); $('#fAda').checked=false; renderRooms(); });
+  $('#menuBtn').addEventListener('click', ()=>{ const m=$('#mobileMenu'); m.hidden=!m.hidden; $('#menuBtn').setAttribute('aria-expanded', String(!m.hidden)); });
+  $('#waFab').addEventListener('click', ()=>{ const p=$('#waPanel'); p.hidden=!p.hidden; $('#waFab').setAttribute('aria-expanded', String(!p.hidden)); });
+  let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(!$('.page[data-page="investasi"]').hidden) renderProof(); const lc=$('#locChart'); if(lc && !$('#panI').hidden) drawChart(lc, proj((location.hash.slice(1)).replace('lokasi-','')), {id:'loc',h:240}); }, 150); });
+  window.addEventListener('hashchange', route);
+  route();
+}
+const tryIcons=()=>{ try{ document.fonts.load('24px "Material Symbols Rounded"','check').then(f=>{ if(f && f.length) document.documentElement.classList.add('icons-ready'); }).catch(()=>{}); }catch(e){} };
+window.addEventListener('load', tryIcons);
+let started=false; const start=()=>{ if(started) return; started=true; init(); tryIcons(); };
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(start, start); setTimeout(start, 1500); } else { start(); }
+</script>
+<script id="motion-js">
+/* ===== Lapisan efek gerak (draf). Semua efek mati bila pengunjung memilih "kurangi gerakan". ===== */
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (RM) return;
+  const FINE = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+  const curPage = () => document.querySelector('.page:not([hidden])');
+
+  /* Ripple pada tombol (disisipkan di depan supaya teks tombol tidak tersentuh) */
+  document.addEventListener('pointerdown', e => {
+    const b = e.target.closest('.btn, button.chip, .tabs button, .subnav button, .wa-fab, .menu-btn');
+    if (!b) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+    const s = document.createElement('span');
+    s.className = 'ripple';
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.prepend(s);
+    setTimeout(() => s.remove(), 650);
+  }, { passive: true });
+
+  /* Muncul saat discroll: baru aktif setelah pengunjung mulai scroll atau pindah halaman */
+  const SEL = ['.block-head', '.stats > *', '.doors > *', '.eco', '.after', '.plist > .card', '.pgrid > *', '.std > *', '.stories > *',
+    '.agrid > *', '.band', '.pl-band', '.pf-split > *', '.pf-leader', '.pf-mosaic > figure', '.pf-cols', '.vm > *', '.cap > *',
+    '.layers > *', '.team > *', '.duo > *', '.steps > *', '.faq > details', '.contacts > *', '.chart-card', '.filters', '.form-card',
+    '.gallery > img', '.ecards > *', '.rgrid > *', '.board', '.cek', '.ig-list', '.loc-head'].join(',');
+  let armed = false, pending = [];
+  function arm(page) {
+    armed = true;
+    pending.forEach(el => { el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rd'); });
+    pending = [];
+    if (!page) return;
+    const vh = innerHeight, groups = new Map();
+    $$(SEL, page).forEach(el => {
+      if (el.closest('[hidden]') || el.parentElement.closest('.rv')) return;
+      const r = el.getBoundingClientRect();
+      if (r.height === 0 || r.top < vh * 0.95) return;
+      const i = groups.get(el.parentElement) || 0;
+      groups.set(el.parentElement, i + 1);
+      el.style.setProperty('--rd', (Math.min(i, 5) * 0.07) + 's');
+      el.classList.add('rv');
+      pending.push(el);
+    });
+  }
+  function reveal(el) {
+    el.classList.add('rv-in');
+    let done = false;
+    const end = () => { if (done) return; done = true; el.classList.remove('rv', 'rv-in'); el.style.removeProperty('--rd'); };
+    el.addEventListener('transitionend', end, { once: true });
+    setTimeout(end, 1500);
+    countIn(el);
+  }
+  function checkReveal() {
+    if (!pending.length) return;
+    const vh = innerHeight;
+    pending = pending.filter(el => {
+      if (el.getBoundingClientRect().top < vh * 0.9) { reveal(el); return false; }
+      return true;
+    });
+  }
+
+  /* Angka yang menghitung naik */
+  const CNT = '.stat .num, .pf-facts b, .pl-facts b';
+  function runCount(el) {
+    if (el.dataset.counted) return;
+    const m = el.textContent.trim().match(/^(\d+)(\D*)$/);
+    if (!m) return;
+    el.dataset.counted = '1';
+    const end = +m[1], suf = m[2], t0 = performance.now(), dur = 1100;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(end * e) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function countIn(root) { (root.matches(CNT) ? [root] : $$(CNT, root)).forEach(runCount); }
+  function countVisible(page) {
+    $$(CNT, page).forEach(el => { const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) runCount(el); });
+  }
+
+  /* Tab dengan penanda bergeser */
+  function syncTabs(tabs) {
+    const b = tabs.querySelector('[aria-selected="true"]');
+    if (!b || !b.offsetWidth) return;
+    tabs.style.setProperty('--ix', b.offsetLeft + 'px');
+    tabs.style.setProperty('--iw', b.offsetWidth + 'px');
+    if (!tabs.classList.contains('has-ind')) {
+      tabs.classList.add('no-anim', 'has-ind');
+      requestAnimationFrame(() => requestAnimationFrame(() => tabs.classList.remove('no-anim')));
+    }
+  }
+
+  /* Garis peta ekosistem dan grafik */
+  const prepEco = () => $$('#ecoMap line').forEach(l => l.setAttribute('pathLength', '1'));
+  function chartDraw(svg) {
+    if (!svg) return;
+    const line = svg.querySelector('.ch-line');
+    if (!line || line.classList.contains('draw')) return;
+    line.setAttribute('pathLength', '1');
+    line.classList.add('draw');
+    const area = svg.querySelector('.ch-area'); if (area) area.classList.add('draw');
+    const dot = svg.querySelector('.ch-dot:not([id])'); if (dot) dot.classList.add('draw');
+    const lab = svg.querySelector('.ch-end'); if (lab) lab.classList.add('draw');
+  }
+
+  /* Daftar hasil filter muncul berurutan */
+  function animateList(c) {
+    if (!c.offsetParent) return;
+    const items = [];
+    [...c.children].forEach(k => { if (k.classList.contains('pgrid')) items.push(...k.children); else items.push(k); });
+    items.forEach((el, i) => {
+      el.style.setProperty('--ld', (Math.min(i, 8) * 0.05) + 's');
+      restart(el, 'li-in');
+      el.addEventListener('animationend', () => el.classList.remove('li-in'), { once: true });
+    });
+  }
+
+  /* Satu pengamat untuk semua perubahan karena klik */
+  const dirty = new Set();
+  let flushQ = 0;
+  function flush() {
+    flushQ = 0;
+    dirty.forEach(t => {
+      if (t.matches('#homeProjects, #unitList, #roomList, #artList')) animateList(t);
+      if (t.id === 'ecoDetail') restart(t, 'fx-fade');
+      if (t.id === 'ecoMap') prepEco();
+      $$('svg .ch-line:not(.draw)', t).forEach(l => chartDraw(l.ownerSVGElement));
+      if (t.id === 'lokasiView') { const tb = $('.tabs', t); if (tb) syncTabs(tb); parallaxScan(); }
+    });
+    dirty.clear();
+  }
+  const mo = new MutationObserver(recs => {
+    for (const r of recs) {
+      const el = r.target;
+      if (r.type === 'attributes') {
+        if (r.attributeName === 'hidden') {
+          if (el.hidden || r.oldValue === null) continue;
+          if (el.classList.contains('page')) {
+            restart(el, 'pg-in');
+            setTimeout(() => { arm(el); countVisible(el); parallaxScan(); $$('.tabs', el).forEach(syncTabs); }, 40);
+          } else if (el.id === 'waPanel') restart(el, 'fx-pop');
+          else if (el.id === 'mobileMenu') restart(el, 'fx-drop');
+          else if (el.id === 'toast') restart(el, 'fx-up');
+          else restart(el, 'fx-fade');
+        } else if (r.attributeName === 'aria-selected') {
+          const tabs = el.closest('.tabs'); if (tabs) syncTabs(tabs);
+        } else if (r.attributeName === 'aria-pressed') {
+          if (el.getAttribute('aria-pressed') === 'true' && el.classList.contains('chip')) restart(el, 'chip-pop');
+        }
+      } else if (r.type === 'childList' && r.addedNodes.length && el.nodeType === 1) {
+        if ([...r.addedNodes].every(n => n.nodeType === 1 && n.classList.contains('ripple'))) continue;
+        dirty.add(el);
+        if (!flushQ) flushQ = requestAnimationFrame(flush);
+      }
+    }
+  });
+  mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['hidden', 'aria-selected', 'aria-pressed'] });
+
+  /* Accordion membuka dan menutup dengan halus */
+  document.addEventListener('click', e => {
+    const sum = e.target.closest('details > summary');
+    if (!sum) return;
+    const d = sum.parentElement;
+    if (!d.closest('.faq') && !d.classList.contains('pf-more')) return;
+    e.preventDefault();
+    if (d._anim) d._anim.cancel();
+    const start = d.offsetHeight;
+    let end;
+    if (!d.open) { d.open = true; end = d.offsetHeight; }
+    else { d.open = false; end = d.offsetHeight; d.open = true; }
+    const closing = end < start;
+    d.style.overflow = 'hidden';
+    d._anim = d.animate([{ height: start + 'px' }, { height: end + 'px' }],
+      { duration: Math.min(520, 220 + Math.abs(end - start) * 0.25), easing: 'cubic-bezier(.2,.8,.2,1)' });
+    d._anim.onfinish = () => { if (closing) d.open = false; d.style.overflow = ''; d._anim = null; };
+    d._anim.oncancel = () => { d.style.overflow = ''; };
+  });
+
+  /* Checklist */
+  document.addEventListener('change', e => {
+    const cb = e.target.closest('#cekList input[data-cek]');
+    if (!cb) return;
+    cb.closest('.cek-item').classList.toggle('is-checked', cb.checked);
+    const b = $('#cekScore'); if (b) restart(b, 'pop');
+  });
+
+  /* Gerakan kamera: foto sampul membesar pelan, foto lain bergeser saat discroll, ikut kursor di laptop */
+  const pointer = { x: 0.5, y: 0.5 };
+  let targets = [], raf = 0;
+  const t0 = performance.now(), INTRO = 1800;
+  function parallaxScan() {
+    const p = curPage();
+    targets = p ? $$('.pf-cover-img img, .hero > img.ill, .band > img, .pf-media img, .pf-mosaic img, .pf-leader .ph img', p) : [];
+    targets.forEach(img => { img.style.willChange = 'transform'; img.dataset.px = img.closest('.pf-cover-img, .hero') ? 'hero' : 'media'; });
+    needFrame();
+  }
+  function frame(now) {
+    raf = 0;
+    const vh = innerHeight;
+    targets.forEach(img => {
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.bottom < -120 || box.top > vh + 120 || !box.height) return;
+      let s, tx = 0, ty = 0;
+      if (img.dataset.px === 'hero') {
+        const p = Math.min(1, Math.max(0, -box.top / box.height));
+        s = 1.06 + p * 0.10;
+        ty = p * box.height * 0.10;
+        if (FINE) { tx = (pointer.x - 0.5) * -14; ty += (pointer.y - 0.5) * -10; }
+        if (img.closest('.pf-cover-img')) { const q = Math.min(1, (now - t0) / INTRO); s += 0.08 * Math.pow(1 - q, 3); }
+      } else {
+        const c = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / vh));
+        s = 1.12;
+        ty = c * -box.height * 0.05;
+      }
+      img.style.transform = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(3)})`;
+    });
+    checkReveal();
+    document.querySelector('.nav-wrap')?.classList.toggle('scrolled', scrollY > 12);
+    if (now - t0 < INTRO) needFrame();
+  }
+  const needFrame = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', () => { if (!armed) arm(curPage()); needFrame(); }, { passive: true });
+  addEventListener('resize', () => { needFrame(); $$('.tabs').forEach(syncTabs); });
+
+  /* Efek kursor khusus laptop: cahaya di kartu dan tombol yang tertarik ke kursor */
+  if (FINE) {
+    let mag = null;
+    const resetMag = b => { b.style.setProperty('--tx', '0px'); b.style.setProperty('--ty', '0px'); };
+    document.addEventListener('pointermove', e => {
+      const c = e.target.closest('.card');
+      if (c) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); }
+      const b = e.target.closest('.btn-primary, .btn-light, .wa-fab');
+      if (b) {
+        const r = b.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) / r.width, dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+        b.style.setProperty('--tx', (dx * 8).toFixed(1) + 'px');
+        b.style.setProperty('--ty', (dy * 6).toFixed(1) + 'px');
+        if (mag && mag !== b) resetMag(mag);
+        mag = b;
+      } else if (mag) { resetMag(mag); mag = null; }
+      pointer.x = e.clientX / innerWidth; pointer.y = e.clientY / innerHeight;
+      needFrame();
+    }, { passive: true });
+  }
+
+  /* Mulai */
+  const start = () => { prepEco(); parallaxScan(); $$('.tabs').forEach(syncTabs); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  addEventListener('load', () => { prepEco(); parallaxScan(); });
+})();
+</script>
+
+</body></html>
